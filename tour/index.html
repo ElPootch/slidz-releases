@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slidz: a tour in one minute</title>
+<meta name="description" content="A one-minute tour of Slidz, made in Slidz: slides on a 3D canvas, a camera that flies, motion, themes, media. Press the right arrow or Space.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://elpootch.github.io/slidz-releases/tour/">
+<link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Slidz: a tour in one minute">
+<meta property="og:image" content="https://elpootch.github.io/slidz-releases/img/og.png">
+<style>
+  .slz-get { position: fixed; top: 16px; right: 16px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 12px; background: rgba(12,14,20,.72); border: 1px solid rgba(255,255,255,.14); color: #f4f6fb; font: 600 14px/1 Inter, -apple-system, sans-serif; text-decoration: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .slz-get img { width: 22px; height: 22px; }
+  .slz-get:hover { border-color: rgba(255,179,71,.6); }
+  .slz-keys { position: fixed; left: 50%; bottom: 16px; z-index: 50; transform: translateX(-50%); display: flex; gap: 8px; }
+  .slz-keys button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(12,14,20,.72); color: #f4f6fb; font: 600 18px/1 Inter, sans-serif; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .slz-keys button:hover { border-color: rgba(255,179,71,.6); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,600&family=Sora:wght@600;700;800&display=swap">
+<style>
+  :root { --ink: #f4f6fb; --soft: #aab2c5; --line: rgba(255,255,255,.12); --panel: rgba(255,255,255,.055); --warm: #ffb347; --hot: #ff7a59; --blue: #5b8cff; --violet: #a78bfa; --grad: linear-gradient(110deg, #ffb347, #ff7a59 45%, #c06bff); }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(1200px 800px at 8% 0%, rgba(255,122,89,.2), transparent 60%), radial-gradient(1100px 800px at 100% 100%, rgba(47,107,255,.22), transparent 60%), radial-gradient(900px 700px at 60% 110%, rgba(140,92,255,.16), transparent 60%), #07080c;
+    color: var(--ink); font-family: Inter, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  /* one slide = one 1280 x 720 frame, somewhere on a big canvas in space; the others wait in the dark */
+  .step { width: 1280px; height: 720px; box-sizing: border-box; padding: 64px 88px; display: flex; flex-direction: column; justify-content: center; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+  .step.active { opacity: 1; pointer-events: auto; }
+  /* the slide that shows the whole canvas is empty: it only takes the camera far back, and lights everything */
+  .overview { height: 0; padding: 0; }
+  #impress:has(.overview.active) .step { opacity: 1; }
+  #impress:has(.overview.active) .step.beat { opacity: 0; }   /* (the last slide is kept for last) */
+  h1, h2, h3 { margin: 0; font-family: Sora, Inter, sans-serif; letter-spacing: -.025em; }
+  h1 { font-size: 150px; line-height: 1; font-weight: 800; }
+  h2 { font-size: 54px; line-height: 1.1; font-weight: 700; margin: 16px 0 34px; }
+  h3 { font-size: 21px; line-height: 1.25; font-weight: 600; }
+  p { margin: 0; font-size: 21px; line-height: 1.5; color: var(--soft); }
+  b { color: var(--ink); font-weight: 600; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .g2 { background-image: linear-gradient(110deg, #22d3ee, #5b8cff 50%, #c06bff); }
+  .serif { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: 0; }
+  .hand { font-family: Caveat, "Comic Sans MS", cursive; font-weight: 700; letter-spacing: 0; color: var(--warm); }
+  .tag { align-self: flex-start; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+  .row { display: flex; align-items: center; gap: 56px; }
+  .copy { max-width: 520px; font-size: 23px; }
+  .copy.wide { max-width: none; }
+  .center { text-align: center; }
+  kbd { display: inline-block; min-width: 26px; padding: 3px 9px; border: 1px solid rgba(255,255,255,.28); border-bottom-width: 3px; border-radius: 7px; background: rgba(255,255,255,.07); font: 600 16px/1.3 Inter, sans-serif; color: var(--ink); text-align: center; }
+
+  /* 1. hello */
+  .hello { align-items: center; justify-content: center; text-align: center; }
+  .hello .logo { display: block; width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 26px 60px rgba(0,0,0,.55); }
+  .hello h1 { margin-top: 26px; font-size: 190px; letter-spacing: -.05em; }
+  .lead { font-size: 30px; color: #c9d1e3; }
+  .hello .hint { margin-top: 54px; font-size: 17px; color: #8d96a8; }
+  .orb { position: absolute; width: 360px; height: 360px; border-radius: 50%; pointer-events: none; }
+  .o1 { left: 40px; top: 60px; background: radial-gradient(closest-side, rgba(255,122,89,.34), transparent); }
+  .o2 { right: 60px; bottom: 30px; background: radial-gradient(closest-side, rgba(91,140,255,.36), transparent); animation-delay: -2s; }
+
+  /* 2. canvas: three small slides standing in space */
+  .stack3d { position: relative; flex: none; width: 460px; height: 330px; perspective: 1100px; }
+  .mini { position: absolute; left: 70px; top: 50px; width: 300px; height: 190px; box-sizing: border-box; padding: 26px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .mini b, .mini i { display: block; height: 14px; border-radius: 7px; background: rgba(255,255,255,.85); }
+  .mini b { width: 55%; height: 20px; margin-bottom: 22px; }
+  .mini i { width: 86%; margin-bottom: 12px; opacity: .55; }
+  .m1 { background: linear-gradient(135deg, #4b5876, #2a3247); transform: translate3d(-90px, -40px, -220px) rotateY(34deg) rotateX(8deg); }
+  .m2 { background: linear-gradient(135deg, #8794b5, #56628a); transform: translate3d(0, 10px, -70px) rotateY(18deg) rotateX(4deg); }
+  .m3 { background: linear-gradient(135deg, #ffb347, #ff7a59); transform: translate3d(90px, 60px, 80px) rotateY(-6deg); }
+
+  /* 3. depth: a cube that turns */
+  .scene { flex: none; width: 320px; height: 320px; perspective: 900px; display: flex; align-items: center; justify-content: center; }
+  .cube { position: relative; width: 190px; height: 190px; transform-style: preserve-3d; animation: turn 12s linear infinite; }
+  @keyframes turn { from { transform: rotateX(-22deg) rotateY(0); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+  .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 18px; border: 1px solid rgba(255,255,255,.3); font: 800 64px/1 Sora, sans-serif; color: #fff; backface-visibility: visible; opacity: .93; }
+  .f1 { transform: translateZ(95px); background: linear-gradient(135deg, #ffb347, #ff7a59); }
+  .f2 { transform: rotateY(90deg) translateZ(95px); background: linear-gradient(135deg, #ff7a59, #c06bff); }
+  .f3 { transform: rotateY(180deg) translateZ(95px); background: linear-gradient(135deg, #c06bff, #5b8cff); }
+  .f4 { transform: rotateY(-90deg) translateZ(95px); background: linear-gradient(135deg, #5b8cff, #22d3ee); }
+  .f5 { transform: rotateX(90deg) translateZ(95px); background: linear-gradient(135deg, #22d3ee, #34d399); }
+  .f6 { transform: rotateX(-90deg) translateZ(95px); background: linear-gradient(135deg, #34d399, #ffb347); }
+  .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+  .points li { padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-size: 23px; color: var(--soft); }
+
+  /* 4. motion */
+  .chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin-bottom: 30px; }
+  .chip { padding: 34px 0; border-radius: 16px; text-align: center; font: 700 20px/1 Sora, sans-serif; color: #0b0d12; }
+  .c1 { background: #ffb347; } .c2 { background: #ff9552; } .c3 { background: #ff7a59; } .c4 { background: #f06292; }
+  .c5 { background: #c06bff; } .c6 { background: #8f7bff; } .c7 { background: #5b8cff; } .c8 { background: #22d3ee; }
+  .loops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 30px; }
+  .loop { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: 17px; font-weight: 600; color: var(--soft); }
+  .loop span { display: block; color: var(--warm); }
+  .loop:nth-child(2) span { color: #ff7a59; } .loop:nth-child(3) span { color: #c06bff; } .loop:nth-child(4) span { color: #5b8cff; } .loop:nth-child(5) span { color: #22d3ee; }
+
+  /* 5. colour and type */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .sw { height: 200px; display: flex; align-items: flex-end; padding: 16px 18px; box-sizing: border-box; border-radius: 20px; font-weight: 700; font-size: 18px; color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.4); transform-origin: 50% 100%; }
+  .sw span { text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .s1 { background: linear-gradient(160deg, #ffd86b, #ff7a59 55%, #d6336c); }
+  .s2 { background: linear-gradient(160deg, #6ee7f9, #3b82f6 55%, #312e81); }
+  .s3 { background: radial-gradient(circle at 20% 20%, #a7f3d0, transparent 55%), radial-gradient(circle at 80% 30%, #c084fc, transparent 55%), linear-gradient(160deg, #0ea5e9, #6d28d9); }
+  .s4 { background: conic-gradient(from 210deg at 60% 60%, #ffb347, #ff3d71, #7c3aed, #ffb347); }
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .specimen { display: flex; align-items: baseline; gap: 18px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .specimen b { font-size: 68px; line-height: 1; }
+  .specimen span { font-size: 17px; color: var(--soft); }
+  .t1 b { font-family: Sora, sans-serif; font-weight: 800; }
+  .t2 b { font-family: "Playfair Display", Georgia, serif; font-style: italic; }
+  .t3 b { font-family: Caveat, cursive; font-size: 80px; color: var(--warm); }
+
+  /* 6. media */
+  .gallery { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 30px; }
+  .shot { margin: 0; padding: 10px 10px 0; border-radius: 14px; background: #f6f3ee; box-shadow: 0 24px 50px rgba(0,0,0,.55); }
+  .shot img, .shot video { display: block; width: 330px; height: 220px; object-fit: cover; border-radius: 8px; background: #0b0d12; }
+  .shot figcaption { padding: 9px 4px 11px; font: 700 22px/1 Caveat, cursive; color: #3d434d; text-align: center; }
+  .ph { rotate: -4deg; } .gf { rotate: 2deg; translate: 0 -14px; } .vd { rotate: 4deg; }
+
+  /* 7. one picture, edge to edge */
+  .bleed { padding: 0; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 26px; }
+  .bleed .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bleed .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,12,.15), rgba(7,8,12,.62)); }
+  .bleed h2 { position: relative; margin: 0 0 18px; font-size: 76px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  .bleed .lead { position: relative; color: #e7ecf7; }
+
+  /* 8. numbers */
+  .kpis { flex: none; display: flex; flex-direction: column; gap: 18px; width: 380px; }
+  .kpi { display: flex; align-items: baseline; gap: 18px; padding: 18px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .kpi b { min-width: 86px; font: 800 62px/1 Sora, sans-serif; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .kpi span { font-size: 20px; color: var(--soft); }
+  .chart { flex: 1; height: 360px; display: flex; align-items: flex-end; gap: 22px; padding: 0 10px 40px; border-bottom: 2px solid var(--line); box-sizing: border-box; }
+  .bar { position: relative; flex: 1; }
+  .bar span { display: block; height: 100%; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #ffb347, #ff7a59 60%, #c06bff); transform-origin: 50% 100%; }
+  .bar em { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-style: normal; font-size: 17px; color: var(--soft); }
+
+  /* 9. icons, emoji, a pen */
+  .underline { width: 520px; height: 30px; margin: -30px 0 26px 372px; color: var(--warm); }
+  .icons { gap: 22px; }
+  .icon { display: flex; align-items: center; justify-content: center; width: 116px; height: 116px; border-radius: 28px; color: #0b0d12; }
+  .i1 { background: #ffb347; } .i2 { background: #ff7a59; } .i3 { background: #c06bff; color: #fff; } .i4 { background: #5b8cff; color: #fff; }
+  .emoji { font-size: 84px; line-height: 1; }
+  .arrow { width: 260px; height: 130px; margin: 6px 0 0 300px; color: var(--warm); }
+  .note { margin: -92px 0 0 590px; font-size: 44px; rotate: -4deg; }
+
+  /* 10. for the presenter */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tile { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .tile .dot { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 14px; background: var(--grad); color: #0b0d12; }
+  .tile p { margin-top: 6px; font-size: 17px; }
+
+  /* 12. the last word */
+  .beat { align-items: center; text-align: center; padding-top: 40px; padding-bottom: 40px; }
+  .beat .tag { align-self: center; }
+  .beat h1 { margin: 20px 0 26px; font-size: 108px; letter-spacing: -.04em; white-space: nowrap; }
+  .versus { width: 100%; display: flex; flex-direction: column; gap: 9px; }
+  .vs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; text-align: left; }
+  .vs > div { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-radius: 14px; font-size: 21px; }
+  .vs .us { background: linear-gradient(110deg, rgba(255,179,71,.2), rgba(192,107,255,.16)); border: 1px solid rgba(255,179,71,.45); color: var(--ink); font-weight: 600; }
+  .vs .us svg { flex: none; color: var(--warm); }
+  .vs .them { background: rgba(255,255,255,.035); border: 1px solid var(--line); color: #8d96a8; }
+  .vs .them svg { flex: none; color: #6b7386; }
+  .vs.head > div { padding: 2px 20px; background: none; border-color: transparent; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+  .vs.head .them { color: #6b7386; }
+  .cta { margin-top: 22px; font-size: 25px; color: #c9d1e3; }
+  .cta b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style id="impress-builder-runtime">
+/* impress-builder playback styles (generated block: edit _builder/runtime.css, not this copy).
+
+   Pure CSS. It only relies on what impress.js already does: steps carry the class
+   future / present / past, and the substep plugin toggles substep-visible.
+
+     data-anim="fade|rise|drop|slide-left|slide-right|zoom|zoom-out|pop|bounce|flip|flip-side|
+                spin|swing|blur|focus|wipe|wipe-up|unfold|stretch"   on an element in a step:
+         hidden until its slide is shown for the first time, then it comes in that way.
+         With class="substep" it waits for the next key press instead.
+     data-enter="..."   on a step: the same effect on every direct child, one after the other.
+     data-loop="pulse|float|shake|blink|spin"   on an element: keeps moving once it is shown.
+     Timing: style="transition-duration:900ms; transition-delay:300ms" on the element.
+     data-group="N"   on an animated element: it waits for the slide's Nth click (see below).
+     (data-seq, data-start and data-delay are the builder's own notes on the order; nothing here reads them.) */
+@media screen {
+  /* How an element comes in is written as where it starts from: each effect below only sets
+     some of these, and one rule further down applies them while the element is waiting. */
+  .step [data-anim],
+  .step[data-enter] > :not([data-anim]) {
+    --ib-opacity: 0; --ib-translate: none; --ib-scale: none; --ib-rotate: none; --ib-filter: none; --ib-clip: none;
+    transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), scale .7s cubic-bezier(.2,.7,.2,1),
+                rotate .7s cubic-bezier(.2,.7,.2,1), filter .7s ease, clip-path .7s cubic-bezier(.4,0,.2,1);
+  }
+  /* springy ones overshoot a little before they settle */
+  .step [data-anim="pop"], .step[data-enter="pop"] > :not([data-anim]),
+  .step [data-anim="bounce"], .step[data-enter="bounce"] > :not([data-anim]),
+  .step [data-anim="swing"], .step[data-enter="swing"] > :not([data-anim]) {
+    transition: opacity .35s ease, translate .65s cubic-bezier(.34,1.56,.64,1), scale .6s cubic-bezier(.34,1.56,.64,1),
+                rotate .7s cubic-bezier(.34,1.56,.64,1), filter .6s ease, clip-path .6s ease;
+  }
+
+  .step [data-anim="rise"], .step[data-enter="rise"] > :not([data-anim]) { --ib-translate: 0 48px; }
+  .step [data-anim="drop"], .step[data-enter="drop"] > :not([data-anim]) { --ib-translate: 0 -48px; }
+  .step [data-anim="slide-left"], .step[data-enter="slide-left"] > :not([data-anim]) { --ib-translate: -80px 0; }
+  .step [data-anim="slide-right"], .step[data-enter="slide-right"] > :not([data-anim]) { --ib-translate: 80px 0; }
+  .step [data-anim="zoom"], .step[data-enter="zoom"] > :not([data-anim]) { --ib-scale: .6; }
+  .step [data-anim="zoom-out"], .step[data-enter="zoom-out"] > :not([data-anim]) { --ib-scale: 1.35; }
+  .step [data-anim="pop"], .step[data-enter="pop"] > :not([data-anim]) { --ib-scale: .8; }
+  .step [data-anim="bounce"], .step[data-enter="bounce"] > :not([data-anim]) { --ib-translate: 0 70px; }
+  .step [data-anim="flip"], .step[data-enter="flip"] > :not([data-anim]) { --ib-rotate: x 90deg; }
+  .step [data-anim="flip-side"], .step[data-enter="flip-side"] > :not([data-anim]) { --ib-rotate: y 90deg; }
+  .step [data-anim="spin"], .step[data-enter="spin"] > :not([data-anim]) { --ib-rotate: -180deg; --ib-scale: .5; }
+  .step [data-anim="swing"], .step[data-enter="swing"] > :not([data-anim]) { --ib-rotate: -14deg; --ib-translate: 0 26px; }
+  .step [data-anim="blur"], .step[data-enter="blur"] > :not([data-anim]) { --ib-filter: blur(14px); }
+  .step [data-anim="focus"], .step[data-enter="focus"] > :not([data-anim]) { --ib-filter: blur(8px); --ib-scale: 1.06; }
+  .step [data-anim="unfold"], .step[data-enter="unfold"] > :not([data-anim]) { --ib-scale: 1 0; }
+  .step [data-anim="stretch"], .step[data-enter="stretch"] > :not([data-anim]) { --ib-scale: 0 1; }
+  /* wipes uncover the element from one side: it is fully there, but cut down to nothing */
+  .step [data-anim="wipe"], .step[data-enter="wipe"] > :not([data-anim]) { --ib-opacity: 1; --ib-clip: inset(-40px 100% -40px -40px); clip-path: inset(-40px); }
+  .step [data-anim="wipe-up"], .step[data-enter="wipe-up"] > :not([data-anim]) { --ib-opacity: 1; --ib-clip: inset(100% -40px -40px -40px); clip-path: inset(-40px); }
+
+  /* waiting state: slide not shown yet, or substep not revealed yet */
+  body:not(.bld-show-all) .step.future [data-anim]:not(.substep),
+  body:not(.bld-show-all) .step [data-anim].substep:not(.substep-visible),
+  body:not(.bld-show-all) .step.future[data-enter] > :not([data-anim]) {
+    opacity: var(--ib-opacity); translate: var(--ib-translate); scale: var(--ib-scale); rotate: var(--ib-rotate);
+    filter: var(--ib-filter); clip-path: var(--ib-clip);
+  }
+
+  /* A slide's animations can also wait for clicks. impress.js shows a slide's "substeps" one per
+     key press, in the order of the file; the slide therefore ends with one hidden
+     <i class="substep" data-group="N"> per click, and an element marked data-group="N" stays in
+     its waiting state until the Nth of them has been reached. */
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="1"])) [data-anim][data-group="1"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="2"])) [data-anim][data-group="2"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="3"])) [data-anim][data-group="3"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="4"])) [data-anim][data-group="4"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="5"])) [data-anim][data-group="5"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="6"])) [data-anim][data-group="6"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="7"])) [data-anim][data-group="7"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="8"])) [data-anim][data-group="8"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="9"])) [data-anim][data-group="9"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="10"])) [data-anim][data-group="10"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="11"])) [data-anim][data-group="11"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="12"])) [data-anim][data-group="12"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="13"])) [data-anim][data-group="13"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="14"])) [data-anim][data-group="14"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="15"])) [data-anim][data-group="15"],
+  body:not(.bld-show-all) .step:not(:has(> .substep-visible[data-group="16"])) [data-anim][data-group="16"] {
+    opacity: var(--ib-opacity); translate: var(--ib-translate); scale: var(--ib-scale); rotate: var(--ib-rotate);
+    filter: var(--ib-filter); clip-path: var(--ib-clip);
+  }
+
+  /* data-enter: children come in one after the other */
+  .step[data-enter] > :not([data-anim]):nth-child(2) { transition-delay: .09s; }
+  .step[data-enter] > :not([data-anim]):nth-child(3) { transition-delay: .18s; }
+  .step[data-enter] > :not([data-anim]):nth-child(4) { transition-delay: .27s; }
+  .step[data-enter] > :not([data-anim]):nth-child(5) { transition-delay: .36s; }
+  .step[data-enter] > :not([data-anim]):nth-child(6) { transition-delay: .45s; }
+  .step[data-enter] > :not([data-anim]):nth-child(7) { transition-delay: .54s; }
+  .step[data-enter] > :not([data-anim]):nth-child(8) { transition-delay: .63s; }
+  .step[data-enter] > :not([data-anim]):nth-child(n+9) { transition-delay: .72s; }
+
+  /* data-loop: keeps moving while its slide is the current one, once it has come in */
+  .step.present [data-loop="pulse"] { animation: ib-pulse 1.8s ease-in-out 1s infinite; }
+  .step.present [data-loop="float"] { animation: ib-float 3.2s ease-in-out 1s infinite; }
+  .step.present [data-loop="shake"] { animation: ib-shake 2.4s ease-in-out 1s infinite; }
+  .step.present [data-loop="blink"] { animation: ib-blink 1.6s ease-in-out 1s infinite; }
+  .step.present [data-loop="spin"]  { animation: ib-spin 6s linear 1s infinite; }
+  .step.present [data-loop].substep:not(.substep-visible) { animation: none; }
+  @keyframes ib-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+  @keyframes ib-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  @keyframes ib-shake { 0%, 70%, 100% { translate: 0 0; } 76% { translate: -7px 0; } 82% { translate: 7px 0; } 88% { translate: -4px 0; } 94% { translate: 4px 0; } }
+  @keyframes ib-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes ib-spin  { from { rotate: 0deg; } to { rotate: 360deg; } }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .step [data-anim], .step[data-enter] > * { transition: none !important; }
+  .step [data-loop] { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="impress" data-width="1280" data-height="720" data-max-scale="3" data-min-scale="0" data-perspective="1400" data-transition-duration="1400">
+
+  <div class="step hello" id="hello" data-x="0" data-y="0" data-notes="Welcome. These are presenter notes: press N while presenting and they open in a window of their own, with a timer and what comes next.&#10;This whole deck was made in Slidz. Press the right arrow, or the space bar, to move on.">
+    <div class="orb o1" data-loop="float"></div>
+    <div class="orb o2" data-loop="float"></div>
+    <div data-anim="pop" data-seq="1"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824" aria-label="Slidz"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c354a"/><stop offset="1" stop-color="#151a24"/></linearGradient><linearGradient id="lg-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="184" fill="url(#lg-bg)"/><g transform="rotate(-14 512 512)"><rect x="250" y="300" width="470" height="300" rx="28" fill="#4b5876"/></g><g transform="rotate(-5 512 512)"><rect x="270" y="350" width="470" height="300" rx="28" fill="#8794b5"/></g><g transform="rotate(6 512 512)"><rect x="290" y="400" width="470" height="300" rx="28" fill="url(#lg-front)"/><rect x="336" y="452" width="230" height="34" rx="17" fill="#fff" opacity=".95"/><rect x="336" y="516" width="330" height="22" rx="11" fill="#fff" opacity=".6"/><rect x="336" y="560" width="270" height="22" rx="11" fill="#fff" opacity=".6"/></g></svg></div>
+    <h1 data-anim="zoom" data-seq="2" data-start="with" data-delay="250" style="transition-delay:250ms;transition-duration:900ms;"><span class="grad">Slidz</span></h1>
+    <p class="lead" data-anim="rise" data-seq="3" data-start="with" data-delay="350" style="transition-delay:600ms;">Presentations that move.</p>
+    <p class="hint" data-anim="fade" data-seq="4" data-start="with" data-delay="900" style="transition-delay:1500ms;" data-loop="pulse">Press <kbd>→</kbd> or <kbd>Space</kbd></p>
+  </div>
+
+  <div class="step" id="canvas" data-x="2200" data-y="-250" data-rotate="-8" data-notes="The big idea: slides are not a stack. They sit on one large canvas, and a camera travels between them.&#10;You just saw it turn slightly on the way here.">
+    <div class="tag" data-anim="fade" data-seq="1">A canvas, not a stack</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Your slides live in <span class="grad">space</span>.<br>The camera does the rest.</h2>
+    <div class="row">
+      <p class="copy" data-anim="rise" data-seq="3" data-start="with" data-delay="200" style="transition-delay:320ms;">Place slides anywhere, at any size and any angle. Going from one to the next is a flight: it pans, it turns, it zooms. The story has a shape, and your audience sees it.</p>
+      <div class="stack3d">
+        <div class="mini m1" data-anim="slide-right" data-seq="4" data-start="with" data-delay="250" style="transition-delay:570ms;"><b></b><i></i><i></i></div>
+        <div class="mini m2" data-anim="slide-right" data-seq="5" data-start="with" data-delay="150" style="transition-delay:720ms;"><b></b><i></i><i></i></div>
+        <div class="mini m3" data-anim="slide-right" data-seq="6" data-start="with" data-delay="150" style="transition-delay:870ms;"><b></b><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="depth" data-x="4400" data-y="500" data-z="-900" data-rotate-x="-28" data-rotate-y="42" data-rotate="6" data-scale="1.4" data-notes="Real 3D: this slide is tilted and pushed back in depth, and the camera came around to face it.&#10;The cube is plain CSS. Anything a web page can do, a slide can do.">
+    <div class="tag" data-anim="fade" data-seq="1">Real 3D</div>
+    <h2 data-anim="flip" data-seq="2" data-start="with" data-delay="150" style="transition-delay:150ms;transition-duration:900ms;">Tilt it. Turn it. <span class="grad">Dive in.</span></h2>
+    <div class="row">
+      <div class="scene" data-anim="zoom" data-seq="3" data-start="with" data-delay="250" style="transition-delay:400ms;transition-duration:900ms;">
+        <div class="cube">
+          <div class="face f1">3D</div><div class="face f2">X</div><div class="face f3">Y</div>
+          <div class="face f4">Z</div><div class="face f5">↻</div><div class="face f6">★</div>
+        </div>
+      </div>
+      <ul class="points">
+        <li data-anim="slide-left" data-seq="4" data-start="with" data-delay="250" style="transition-delay:650ms;"><b>Depth.</b> Push a slide back, bring one forward.</li>
+        <li data-anim="slide-left" data-seq="5" data-start="with" data-delay="140" style="transition-delay:790ms;"><b>Tilt.</b> Lean it on any of three axes.</li>
+        <li data-anim="slide-left" data-seq="6" data-start="with" data-delay="140" style="transition-delay:930ms;"><b>Scale.</b> A detail can hide inside a full stop.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step" id="motion" data-x="6400" data-y="-300" data-rotate="90" data-notes="Every element can come in with one of nineteen effects, one after the other or on a click.&#10;Click once for the sentence, once more for the loops: things that keep moving while you talk.">
+    <div class="tag" data-anim="fade" data-seq="1">Motion</div>
+    <h2 data-anim="wipe" data-seq="2" data-start="with" data-delay="150" style="transition-delay:150ms;transition-duration:900ms;">Nineteen ways in. <span class="grad">Then it keeps moving.</span></h2>
+    <div class="chips">
+      <div class="chip c1" data-anim="pop" data-seq="3" data-start="with" data-delay="250" style="transition-delay:400ms;">Pop</div>
+      <div class="chip c2" data-anim="flip" data-seq="4" data-start="with" data-delay="130" style="transition-delay:530ms;">Flip</div>
+      <div class="chip c3" data-anim="spin" data-seq="5" data-start="with" data-delay="130" style="transition-delay:660ms;">Spin</div>
+      <div class="chip c4" data-anim="bounce" data-seq="6" data-start="with" data-delay="130" style="transition-delay:790ms;">Bounce</div>
+      <div class="chip c5" data-anim="swing" data-seq="7" data-start="with" data-delay="130" style="transition-delay:920ms;">Swing</div>
+      <div class="chip c6" data-anim="blur" data-seq="8" data-start="with" data-delay="130" style="transition-delay:1050ms;">Blur</div>
+      <div class="chip c7" data-anim="zoom" data-seq="9" data-start="with" data-delay="130" style="transition-delay:1180ms;">Zoom</div>
+      <div class="chip c8" data-anim="drop" data-seq="10" data-start="with" data-delay="130" style="transition-delay:1310ms;">Drop</div>
+    </div>
+    <p class="copy wide" data-anim="rise" data-seq="11" data-start="click" data-group="1">Each thing arrives its own way, in the order you set: with the slide, after another, <b>or on a click, like this line.</b></p>
+    <div class="loops">
+      <div class="loop" data-anim="pop" data-seq="12" data-start="click" data-group="2"><span data-loop="pulse"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="heart" style="width:40px;height:40px;"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg></span>Pulse</div>
+      <div class="loop" data-anim="pop" data-seq="13" data-start="with" data-group="2" data-delay="110" style="transition-delay:110ms;"><span data-loop="float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="rocket" style="width:40px;height:40px;"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 13l2 2c5-2 9-6 10-12-6 1-10 5-12 10zM14.5 8.5h.01"/></svg></span>Float</div>
+      <div class="loop" data-anim="pop" data-seq="14" data-start="with" data-group="2" data-delay="110" style="transition-delay:220ms;"><span data-loop="shake"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="zap" style="width:40px;height:40px;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Shake</div>
+      <div class="loop" data-anim="pop" data-seq="15" data-start="with" data-group="2" data-delay="110" style="transition-delay:330ms;"><span data-loop="spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="star" style="width:40px;height:40px;"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Spin</div>
+      <div class="loop" data-anim="pop" data-seq="16" data-start="with" data-group="2" data-delay="110" style="transition-delay:440ms;"><span data-loop="blink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="play" style="width:40px;height:40px;"><path d="M7 4l13 8-13 8z"/></svg></span>Blink</div>
+    </div>
+    <i class="substep" data-group="1" hidden></i>
+    <i class="substep" data-group="2" hidden></i>
+  </div>
+
+  <div class="step" id="colour" data-x="6400" data-y="2100" data-rotate="180" data-notes="Gradients on text, on boxes, on whole slides, with a picker in the editor. And any Google font, searched by name.">
+    <div class="tag" data-anim="fade" data-seq="1">Colour and type</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Gradients on <span class="grad g2">anything</span>. Type with <span class="serif">a voice</span>.</h2>
+    <div class="swatches">
+      <div class="sw s1" data-anim="unfold" data-seq="3" data-start="with" data-delay="250" style="transition-delay:370ms;"><span>Sunrise</span></div>
+      <div class="sw s2" data-anim="unfold" data-seq="4" data-start="with" data-delay="120" style="transition-delay:490ms;"><span>Lagoon</span></div>
+      <div class="sw s3" data-anim="unfold" data-seq="5" data-start="with" data-delay="120" style="transition-delay:610ms;"><span>Aurora</span></div>
+      <div class="sw s4" data-anim="unfold" data-seq="6" data-start="with" data-delay="120" style="transition-delay:730ms;"><span>Ember</span></div>
+    </div>
+    <div class="types">
+      <div class="specimen t1" data-anim="focus" data-seq="7" data-start="with" data-delay="300" style="transition-delay:1030ms;"><b>Aa</b><span>Sora · bold and modern</span></div>
+      <div class="specimen t2" data-anim="focus" data-seq="8" data-start="with" data-delay="150" style="transition-delay:1180ms;"><b>Aa</b><span>Playfair · elegant</span></div>
+      <div class="specimen t3" data-anim="focus" data-seq="9" data-start="with" data-delay="150" style="transition-delay:1330ms;"><b>Aa</b><span>Caveat · by hand</span></div>
+    </div>
+  </div>
+
+  <div class="step" id="media" data-x="4500" data-y="3000" data-rotate="180" data-rotate-y="-24" data-z="-300" data-notes="A photo, a GIF and a video, all on one slide. The video plays right here: press play.&#10;In the editor, Photos searches Unsplash and GIFs searches GIPHY, without leaving the app.">
+    <div class="tag" data-anim="fade" data-seq="1">Media</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Photos. GIFs. <span class="grad">Video.</span></h2>
+    <div class="gallery">
+      <figure class="shot ph" data-anim="swing" data-seq="3" data-start="with" data-delay="250" style="transition-delay:370ms;"><img src="assets/photo-valley.jpg" alt="A river valley at sunrise (photo from Unsplash)"><figcaption>A photo</figcaption></figure>
+      <figure class="shot gf" data-anim="pop" data-seq="4" data-start="with" data-delay="180" style="transition-delay:550ms;"><img src="assets/cards.gif" alt="The three cards of the Slidz logo, shuffling"><figcaption>A GIF</figcaption></figure>
+      <figure class="shot vd" data-anim="swing" data-seq="5" data-start="with" data-delay="180" style="transition-delay:730ms;"><video src="assets/lights.mp4" poster="assets/lights-poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>A video: press play</figcaption></figure>
+    </div>
+    <p class="copy wide center" data-anim="fade" data-seq="6" data-start="with" data-delay="350" style="transition-delay:1080ms;">Drop a file, paste a link, or search Unsplash and GIPHY from inside the editor.</p>
+  </div>
+
+  <div class="step bleed" id="big-picture" data-x="1900" data-y="3000" data-rotate="180" data-scale="2.2" data-notes="A slide can simply be a picture, edge to edge, with a few words on it. This one is twice the size of the others: the camera pulled back to take it in.">
+    <img class="cover" src="assets/photo-earth.jpg" alt="The Earth at night, seen from orbit (photo from Unsplash)" data-anim="zoom-out" data-seq="1" style="transition-duration:1600ms;">
+    <div class="veil"></div>
+    <h2 data-anim="blur" data-seq="2" data-start="with" data-delay="500" style="transition-delay:500ms;transition-duration:1100ms;">Or let one picture<br>do the talking.</h2>
+    <p class="lead" data-anim="fade" data-seq="3" data-start="with" data-delay="600" style="transition-delay:1100ms;">Edge to edge. Any size.</p>
+  </div>
+
+  <div class="step" id="numbers" data-x="-300" data-y="3000" data-rotate="270" data-rotate-x="18" data-notes="Numbers can arrive one by one, and a chart can grow while you explain it. These bars are plain boxes with an Unfold animation: no chart tool needed, and every one is editable.">
+    <div class="tag" data-anim="fade" data-seq="1">Numbers</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Figures that <span class="grad">land</span>.</h2>
+    <div class="row">
+      <div class="kpis">
+        <div class="kpi" data-anim="pop" data-seq="3" data-start="with" data-delay="250" style="transition-delay:370ms;"><b>19</b><span>entrance effects</span></div>
+        <div class="kpi" data-anim="pop" data-seq="4" data-start="with" data-delay="130" style="transition-delay:500ms;"><b>3</b><span>export formats</span></div>
+        <div class="kpi" data-anim="pop" data-seq="5" data-start="with" data-delay="130" style="transition-delay:630ms;"><b>0</b><span>accounts to create</span></div>
+      </div>
+      <div class="chart">
+        <div class="bar" style="height:34%"><span data-anim="unfold" data-seq="6" data-start="with" data-delay="260" style="transition-delay:890ms;transition-duration:800ms;"></span><em>2022</em></div>
+        <div class="bar" style="height:52%"><span data-anim="unfold" data-seq="7" data-start="with" data-delay="130" style="transition-delay:1020ms;transition-duration:800ms;"></span><em>2023</em></div>
+        <div class="bar" style="height:71%"><span data-anim="unfold" data-seq="8" data-start="with" data-delay="130" style="transition-delay:1150ms;transition-duration:800ms;"></span><em>2024</em></div>
+        <div class="bar" style="height:88%"><span data-anim="unfold" data-seq="9" data-start="with" data-delay="130" style="transition-delay:1280ms;transition-duration:800ms;"></span><em>2025</em></div>
+        <div class="bar" style="height:100%"><span data-anim="unfold" data-seq="10" data-start="with" data-delay="130" style="transition-delay:1410ms;transition-duration:800ms;"></span><em>2026</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="by-hand" data-x="-1650" data-y="1500" data-rotate="352" data-z="400" data-notes="Icons from a library of 1,900, any emoji, and a pen to draw arrows, circles and underlines straight on the slide, in a hand-drawn style if you like.">
+    <div class="tag" data-anim="fade" data-seq="1">Icons, emoji, a pen</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Point at things. <span class="hand">Scribble on them.</span></h2>
+    <svg class="underline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" data-anim="wipe" data-seq="3" data-start="with" data-delay="350" style="transition-delay:470ms;transition-duration:900ms;"><path d="M6 18c60-12 110 8 170-2s120-10 170 0 110 6 168-4"/></svg>
+    <div class="row icons">
+      <div class="icon i1" data-anim="bounce" data-seq="4" data-start="with" data-delay="250" style="transition-delay:720ms;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-icon="rocket" style="width:62px;height:62px;"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 13l2 2c5-2 9-6 10-12-6 1-10 5-12 10zM14.5 8.5h.01"/></svg></div>
+      <div class="icon i2" data-anim="bounce" data-seq="5" data-start="with" data-delay="110" style="transition-delay:830ms;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-icon="layers" style="width:62px;height:62px;"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></div>
+      <div class="icon i3" data-anim="bounce" data-seq="6" data-start="with" data-delay="110" style="transition-delay:940ms;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-icon="image" style="width:62px;height:62px;"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/></svg></div>
+      <div class="icon i4" data-anim="bounce" data-seq="7" data-start="with" data-delay="110" style="transition-delay:1050ms;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-icon="type" style="width:62px;height:62px;"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div>
+      <div class="emoji" data-anim="spin" data-seq="8" data-start="with" data-delay="200" style="transition-delay:1250ms;">🚀</div>
+      <div class="emoji" data-anim="spin" data-seq="9" data-start="with" data-delay="110" style="transition-delay:1360ms;">🎉</div>
+      <div class="emoji" data-anim="spin" data-seq="10" data-start="with" data-delay="110" style="transition-delay:1470ms;">✨</div>
+    </div>
+    <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" data-anim="wipe" data-seq="11" data-start="with" data-delay="300" style="transition-delay:1770ms;transition-duration:900ms;"><path d="M10 112C60 30 150 12 236 44"/><path d="M204 22l34 22-36 22"/></svg>
+    <p class="hand note" data-anim="fade" data-seq="12" data-start="with" data-delay="500" style="transition-delay:2270ms;">1,900 icons, every emoji</p>
+  </div>
+
+  <div class="step" id="for-you" data-x="-2000" data-y="-900" data-rotate="360" data-rotate-x="24" data-z="-500" data-notes="What matters on the day: notes on your second screen, your old PowerPoint files brought in, and exports for the people who ask for a file.&#10;A presentation is a plain folder: nothing to install to show it.">
+    <div class="tag" data-anim="fade" data-seq="1">For the person presenting</div>
+    <h2 data-anim="rise" data-seq="2" data-start="with" data-delay="120" style="transition-delay:120ms;">Made for the <span class="grad">day you present</span>.</h2>
+    <div class="tiles">
+      <div class="tile" data-anim="rise" data-seq="3" data-start="with" data-delay="250" style="transition-delay:370ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="notes" style="width:30px;height:30px;"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Presenter notes</h3><p>Press N: your notes, a timer and what comes next, in a window for your second screen.</p></div>
+      <div class="tile" data-anim="rise" data-seq="4" data-start="with" data-delay="110" style="transition-delay:480ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="upload" style="width:30px;height:30px;"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg></div><h3>Imports PowerPoint</h3><p>Drop a .pptx on the list: it becomes a presentation you can edit here.</p></div>
+      <div class="tile" data-anim="rise" data-seq="5" data-start="with" data-delay="110" style="transition-delay:590ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="download" style="width:30px;height:30px;"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Exports three ways</h3><p>PowerPoint, PDF, or a web folder that opens in any browser.</p></div>
+      <div class="tile" data-anim="rise" data-seq="6" data-start="with" data-delay="110" style="transition-delay:700ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="folder" style="width:30px;height:30px;"><path d="M3 6h6l2 2h10v11H3z"/></svg></div><h3>Just a folder</h3><p>A page and its pictures. Send it, host it, keep it for twenty years.</p></div>
+      <div class="tile" data-anim="rise" data-seq="7" data-start="with" data-delay="110" style="transition-delay:810ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="lock" style="width:30px;height:30px;"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Yours, on your machine</h3><p>No account, no cloud, no upload. It works on a plane.</p></div>
+      <div class="tile" data-anim="rise" data-seq="8" data-start="with" data-delay="110" style="transition-delay:920ms;"><div class="dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-icon="zap" style="width:30px;height:30px;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Edit it where you see it</h3><p>Click, drag, type. Select several things, line them up, undo anything.</p></div>
+    </div>
+  </div>
+
+  <div class="step overview" id="whole-picture" data-x="2200" data-y="1266" data-rotate="360" data-scale="7.9" data-notes="The whole canvas at once: everything you have just been through, in one picture. One more to go."></div>
+
+  <div class="step beat" id="beat-that" data-x="2200" data-y="1266" data-z="2600" data-rotate="360" data-scale="1.6" data-notes="The last word. Click once for the comparison, once more for the invitation.&#10;Then press Esc, or go back to the list, and choose Create new: this deck is also there as a template, to take apart.">
+    <div class="tag" data-anim="fade" data-seq="1">That was Slidz</div>
+    <h1 data-anim="zoom-out" data-seq="2" data-start="with" data-delay="200" style="transition-delay:200ms;transition-duration:1000ms;">Beat that, <span class="grad">PowerPoint.</span></h1>
+    <div class="versus">
+      <div class="vs head"><div class="us">Slidz</div><div class="them">Slide software</div></div>
+      <div class="vs" data-anim="slide-right" data-seq="3" data-start="click" data-group="1"><div class="us"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-icon="check" style="width:26px;height:26px;"><path d="M5 12l5 5 9-10"/></svg><span>A 3D canvas, with a camera that flies</span></div><div class="them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-icon="x" style="width:22px;height:22px;"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A stack of rectangles</span></div></div>
+      <div class="vs" data-anim="slide-right" data-seq="4" data-start="with" data-group="1" data-delay="160" style="transition-delay:160ms;"><div class="us"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-icon="check" style="width:26px;height:26px;"><path d="M5 12l5 5 9-10"/></svg><span>Anything the web can do, on a slide</span></div><div class="them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-icon="x" style="width:22px;height:22px;"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A menu of effects</span></div></div>
+      <div class="vs" data-anim="slide-right" data-seq="5" data-start="with" data-group="1" data-delay="160" style="transition-delay:320ms;"><div class="us"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-icon="check" style="width:26px;height:26px;"><path d="M5 12l5 5 9-10"/></svg><span>A plain folder that opens in any browser</span></div><div class="them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-icon="x" style="width:22px;height:22px;"><path d="M6 6l12 12M18 6L6 18"/></svg><span>A file only its app reads well</span></div></div>
+      <div class="vs" data-anim="slide-right" data-seq="6" data-start="with" data-group="1" data-delay="160" style="transition-delay:480ms;"><div class="us"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-icon="check" style="width:26px;height:26px;"><path d="M5 12l5 5 9-10"/></svg><span>On your machine: no account, no cloud</span></div><div class="them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-icon="x" style="width:22px;height:22px;"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Sign in, sync, subscribe</span></div></div>
+      <div class="vs" data-anim="slide-right" data-seq="7" data-start="with" data-group="1" data-delay="160" style="transition-delay:640ms;"><div class="us"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-icon="check" style="width:26px;height:26px;"><path d="M5 12l5 5 9-10"/></svg><span>Takes your .pptx, gives back PPTX and PDF</span></div><div class="them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-icon="x" style="width:22px;height:22px;"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Hard to leave</span></div></div>
+    </div>
+    <p class="cta" data-anim="pop" data-seq="8" data-start="click" data-group="2">Your turn. <b>Create new</b>, pick a template, and make them look up.</p>
+    <i class="substep" data-group="1" hidden></i>
+    <i class="substep" data-group="2" hidden></i>
+  </div>
+
+</div>
+<a class="slz-get" href="../#download"><img src="../favicon.svg" alt="">Get Slidz</a>
+<div class="slz-keys"><button type="button" aria-label="Previous slide" onclick="impress().prev()">‹</button><button type="button" aria-label="Next slide" onclick="impress().next()">›</button></div>
+<script src="https://cdn.jsdelivr.net/npm/impress.js@1.1.0/js/impress.min.js"></script>
+<script>impress().init();</script>
+<script id="impress-builder-pins">
+/* impress-builder runtime (generated block: edit _builder/runtime.js, not this copy).
+
+   1. Framed slides (data-fit). impress.js shows every slide at the same scale, whatever its
+      size. A slide that carries data-fit is shown so that its own box (its width x height, as
+      set in the builder) fills the window, like a slide in PowerPoint.
+
+   2. Pinned slides (data-pin="x:..;y:..;scale:.."). Some decks lay their slides out with their
+      own script, which would overwrite positions saved in the HTML. This re-applies the pinned
+      ones once that script and impress.js have run.
+
+   3. Presenter notes (data-notes="..." on a slide). The N key opens a window of its own that
+      shows the notes of the current slide, the slide that comes next, a clock and a timer; it
+      follows the presentation, and its arrow keys drive it. Put it on the screen the audience
+      does not see. It is a blank window written from here, so it also works for a deck opened
+      straight from disk. */
+(function () {
+  if (window.__impressBuilderRuntime) return;
+  // `paused` lets the builder switch the framing off while it is editing (it has its own zoom).
+  var runtime = window.__impressBuilderRuntime = { paused: false, fit: fit };
+
+  var root = document.getElementById('impress');
+
+  // ---- 1. framed slides
+  function cameraScale() {
+    var m = /scale\(\s*([-+.\deE]+)/.exec(root.style.transform || '');
+    return m ? Number(m[1]) : NaN;
+  }
+  function fit() {
+    if (!root || runtime.paused) return;
+    var step = root.querySelector('.step.active');
+    if (!step || !step.hasAttribute('data-fit')) return; // not framed: impress's own scale stands
+    var w = step.offsetWidth, h = step.offsetHeight;
+    if (!w || !h) return;
+    var scale = Number(step.getAttribute('data-scale'));
+    if (!scale || isNaN(scale)) scale = 1;
+    var perspective = Number(root.getAttribute('data-perspective'));
+    if (!perspective || isNaN(perspective)) perspective = 1000;
+    // impress scales the camera by 1/scale so the current slide appears at its natural size;
+    // multiply by what makes that natural size fill the window.
+    var target = Math.min(window.innerWidth / w, window.innerHeight / h) / scale;
+    var now = cameraScale();
+    if (!isNaN(now) && Math.abs(now - target) <= 1e-4 * target) return; // already there
+    root.style.transform = 'scale(' + target + ')';
+    root.style.perspective = (perspective / target) + 'px';
+  }
+
+  if (root && window.MutationObserver) {
+    // impress sets the camera's scale in the root's style each time it moves. Adjust it right
+    // after, before anything is painted. Two signals are needed: the style itself (it changes
+    // when the scale does) and the "active" class moving to another slide (the scale impress
+    // wants may be the same for both slides, in which case the style does not change at all).
+    new MutationObserver(fit).observe(root, { attributes: true, attributeFilter: ['style'] });
+    new MutationObserver(fit).observe(root, { attributes: true, attributeFilter: ['class'], subtree: true });
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    fit();
+  }
+
+  // ---- 2. pinned slides
+  function applyPins() {
+    var pins = document.querySelectorAll('#impress .step[data-pin]');
+    for (var i = 0; i < pins.length; i++) {
+      var parts = (pins[i].getAttribute('data-pin') || '').split(';');
+      for (var j = 0; j < parts.length; j++) {
+        var kv = parts[j].split(':');
+        if (kv.length === 2 && /^[a-z-]+$/.test(kv[0]) && kv[1] !== '' && !isNaN(kv[1])) {
+          pins[i].setAttribute('data-' + kv[0], kv[1]);
+        }
+      }
+    }
+    return pins.length > 0;
+  }
+  function relayout() {
+    var current = document.querySelector('#impress .step.active');
+    if (current && typeof window.impress === 'function') window.impress().goto(current, 0);
+  }
+  if (applyPins()) relayout();
+  document.addEventListener('impress:init', function () {
+    if (applyPins()) setTimeout(relayout, 0);
+  });
+
+  // ---- 3. presenter notes
+  var NOTES_PAGE = '<!doctype html><html><head><meta charset="utf-8"><title>Presenter notes</title><style>' +
+    'html,body{height:100%;margin:0}' +
+    'body{display:flex;flex-direction:column;background:#111318;color:#e8ecf3;font:15px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}' +
+    'header,footer{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#181c24}' +
+    'header{border-bottom:1px solid #262c38}footer{border-top:1px solid #262c38}' +
+    '#pos{font-weight:700;color:#ffb347;white-space:nowrap}' +
+    '#title,#next{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#next{color:#aab3c5}#next b{color:#7f889b;font-weight:600;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.08em}' +
+    '#clock,#timer{font-variant-numeric:tabular-nums;white-space:nowrap}#clock{color:#aab3c5}#timer{font-weight:700;font-size:18px}' +
+    'main{flex:1;min-height:0;overflow:auto;padding:22px 26px}' +
+    '#text{margin:0;white-space:pre-wrap;overflow-wrap:break-word;line-height:1.45}#text.none{color:#5d6679}' +
+    'button{font:inherit;font-size:13px;color:#e8ecf3;background:#232832;border:1px solid #343b49;border-radius:6px;padding:5px 10px;cursor:pointer}' +
+    'button:hover{background:#2c3340}' +
+    '</style></head><body>' +
+    '<header><span id="pos"></span><span id="title"></span><span id="clock"></span><span id="timer" title="Time since this window was opened, or since Reset"></span>' +
+    '<button id="reset" title="Start the timer again from zero">Reset</button></header>' +
+    '<main><p id="text"></p></main>' +
+    '<footer><button id="prev" title="Previous (left arrow)">&#9664;</button><button id="fwd" title="Next (right arrow or space)">&#9654;</button>' +
+    '<span id="next"></span><button id="smaller" title="Smaller text">A&minus;</button><button id="bigger" title="Bigger text">A+</button></footer>' +
+    '</body></html>';
+  var notes = runtime.notes = { win: null, open: openNotes, refresh: showNotes, navigate: null };
+  var notesStart = 0, notesTick = 0, notesSize = 26;
+  try { notesSize = Number(window.localStorage.getItem('impress-builder:notes-size')) || 26; } catch (err) { /* no storage: the default size */ }
+
+  function notesWindow() {
+    var w = notes.win;
+    try { return w && !w.closed && w.document && w.document.getElementById('text') ? w : null; } catch (err) { return null; }
+  }
+  function slideList() {
+    return root ? Array.prototype.slice.call(root.querySelectorAll('.step')) : [];
+  }
+  function slideTitle(step) {
+    var t = step.querySelector('h1, h2, h3');
+    var text = t ? (t.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    return text || step.id || '';
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function showTime() {
+    var w = notesWindow();
+    if (!w) {                       // the window was closed
+      clearInterval(notesTick);
+      notesTick = 0;
+      notes.win = null;
+      return;
+    }
+    var now = new Date(), s = Math.max(0, Math.floor((now.getTime() - notesStart) / 1000));
+    w.document.getElementById('clock').textContent = two(now.getHours()) + ':' + two(now.getMinutes());
+    w.document.getElementById('timer').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + two(Math.floor(s / 60) % 60) + ':' + two(s % 60);
+  }
+  function showNotes() {
+    var w = notesWindow();
+    if (!w) return;
+    var d = w.document, list = slideList();
+    var cur = root.querySelector('.step.active') || list[0], i = list.indexOf(cur), next = list[i + 1];
+    var text = cur ? (cur.getAttribute('data-notes') || '').replace(/\s+$/, '') : '';
+    d.getElementById('pos').textContent = cur ? (i + 1) + ' / ' + list.length : '';
+    d.getElementById('title').textContent = cur ? slideTitle(cur) : '';
+    d.getElementById('text').textContent = text || 'No notes for this slide.';
+    d.getElementById('text').className = text ? '' : 'none';
+    d.getElementById('text').style.fontSize = notesSize + 'px';
+    d.getElementById('next').innerHTML = '<b>' + (next ? 'Next' : 'End') + '</b>';
+    if (next) d.getElementById('next').appendChild(d.createTextNode(slideTitle(next) || 'Slide ' + (i + 2)));
+    d.querySelector('main').scrollTop = 0;
+    showTime();
+  }
+  function notesGo(dir) {
+    if (notes.navigate && notes.navigate(dir)) return;   // (the builder, while it is editing)
+    var api = typeof window.impress === 'function' ? window.impress() : null;
+    if (!api) return;
+    if (dir > 0) api.next(); else api.prev();
+  }
+  function notesResize(by) {
+    notesSize = Math.max(14, Math.min(72, notesSize + by));
+    try { window.localStorage.setItem('impress-builder:notes-size', String(notesSize)); } catch (err) { /* not remembered, then */ }
+    showNotes();
+  }
+  // Opens the notes window (or brings it back to the front). Returns it, or null when the
+  // browser refused to open a window.
+  function openNotes() {
+    var w = notesWindow();
+    if (w) {
+      w.focus();
+      return w;
+    }
+    w = window.open('', 'impress-builder-notes', 'width=780,height=620');
+    if (!w) return null;
+    notes.win = w;
+    var d = w.document;
+    d.open();
+    d.write(NOTES_PAGE);
+    d.close();
+    d.getElementById('prev').onclick = function () { notesGo(-1); };
+    d.getElementById('fwd').onclick = function () { notesGo(1); };
+    d.getElementById('smaller').onclick = function () { notesResize(-3); };
+    d.getElementById('bigger').onclick = function () { notesResize(3); };
+    d.getElementById('reset').onclick = function () { notesStart = Date.now(); showTime(); };
+    d.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') notesGo(1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') notesGo(-1);
+      else return;
+      e.preventDefault();
+    });
+    notesStart = Date.now();
+    clearInterval(notesTick);
+    notesTick = setInterval(showTime, 1000);
+    showNotes();
+    return w;
+  }
+  if (root) {
+    document.addEventListener('impress:stepenter', showNotes);
+    document.addEventListener('impress:steprefresh', showNotes);
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 'n' && e.key !== 'N') || e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target;
+      if (t && t.tagName && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+      openNotes();
+    });
+    // The notes window cannot follow a page that is gone: say so in it, rather than show old notes.
+    window.addEventListener('pagehide', function () {
+      var w = notesWindow();
+      if (!w) return;
+      w.document.getElementById('text').textContent = 'The presentation was closed or reloaded. Press N in it to bring the notes back.';
+      w.document.getElementById('text').className = 'none';
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Slidz",
+  "short_name": "Slidz",
+  "description": "Presentations that move. For Mac and Windows.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

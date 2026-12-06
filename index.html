@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- https://elpootch.github.io/slidz-releases/, Slidz, 1.15.0 and 2026 are filled in by scripts/release.mjs when the page is published -->
+<title>Slidz — 3D presentation software for Mac and Windows</title>
+<meta name="description" content="Slidz is presentation software for Mac and Windows: slides on a 3D canvas, a flying camera, switchable themes, an AI co-writer, and PowerPoint in and out.">
+<link rel="canonical" href="https://elpootch.github.io/slidz-releases/">
+<meta name="theme-color" content="#07080c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slidz">
+<meta property="og:title" content="Slidz — presentations that move">
+<meta property="og:description" content="Slides on a 3D canvas, a camera that flies between them, themes you can switch and an AI that drafts with you. For Mac and Windows.">
+<meta property="og:url" content="https://elpootch.github.io/slidz-releases/">
+<meta property="og:image" content="https://elpootch.github.io/slidz-releases/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slidz: presentations that move. Three slides standing in space.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slidz — presentations that move">
+<meta name="twitter:description" content="Slides on a 3D canvas, a camera that flies, an AI that drafts with you. For Mac and Windows.">
+<meta name="twitter:image" content="https://elpootch.github.io/slidz-releases/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,600&family=Sora:wght@600;700;800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://elpootch.github.io/slidz-releases/#org", "name": "Slidz", "url": "https://elpootch.github.io/slidz-releases/", "logo": "https://elpootch.github.io/slidz-releases/icon-512.png", "brand": { "@type": "Brand", "name": "Slidz" } },
+    { "@type": "WebSite", "@id": "https://elpootch.github.io/slidz-releases/#site", "url": "https://elpootch.github.io/slidz-releases/", "name": "Slidz", "publisher": { "@id": "https://elpootch.github.io/slidz-releases/#org" } },
+    { "@type": "SoftwareApplication", "@id": "https://elpootch.github.io/slidz-releases/#app", "name": "Slidz", "url": "https://elpootch.github.io/slidz-releases/",
+      "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Presentation software",
+      "operatingSystem": "macOS 13 or later, Windows 10 or later", "softwareVersion": "1.15.0",
+      "description": "A desktop presentation app: slides on a 3D canvas with a camera that flies between them, switchable themes, every screen format, an AI that drafts the slides with you, PowerPoint import and export, PDF, carousels and video.",
+      "image": "https://elpootch.github.io/slidz-releases/img/og.png", "screenshot": "https://elpootch.github.io/slidz-releases/img/editor.jpg", "downloadUrl": "https://elpootch.github.io/slidz-releases/#download",
+      "featureList": ["3D canvas with camera moves", "19 entrance animations", "Switchable themes", "16:9, 9:16, 4:5 and square formats", "AI outline and slide writing", "PowerPoint import and export", "PDF export", "Export as a landing page", "Social carousels and MP4 video", "Presenter notes on a second screen", "Works offline, no account"],
+      "publisher": { "@id": "https://elpootch.github.io/slidz-releases/#org" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Which computers does Slidz run on?", "acceptedAnswer": { "@type": "Answer", "text": "Macs with macOS 13 Ventura or later, Apple silicon or Intel, and PCs with Windows 10 or 11 (64-bit)." } },
+      { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. Slidz is an app on your computer, and your presentations are files in a folder you choose. Nothing is uploaded." } },
+      { "@type": "Question", "name": "Can I open my PowerPoint files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop a .pptx on the list and it becomes a presentation you can edit; Keynote, PDF and web folders come in too. Slidz exports back to PowerPoint and PDF." } },
+      { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Editing, presenting and exporting work without a connection. The AI, the photo and GIF searches and the narrator's voice need one, and use your own keys, only when you ask." } },
+      { "@type": "Question", "name": "How does the AI work?", "acceptedAnswer": { "@type": "Answer", "text": "Create with AI asks what it needs, proposes an outline you can change, then writes the slides with presenter notes, in the format and theme you chose. In the editor, Ask Slidz rewrites, translates, makes charts and adds slides." } },
+      { "@type": "Question", "name": "Can people without Slidz watch my presentation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A Slidz presentation is a web page: it opens in any browser, from a USB stick, an email or a website. You can also send PowerPoint, PDF, a carousel or a video, or export it as a landing page that scrolls." } },
+      { "@type": "Question", "name": "How do updates work?", "acceptedAnswer": { "@type": "Answer", "text": "When a new version is out, Slidz says so on its list of presentations. Update now downloads it and opens the installer; your presentations are not touched." } }
+    ] }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #07080c; --ink: #f4f6fb; --soft: #aab2c5; --dim: #7a8397; --line: rgba(255,255,255,.12); --panel: rgba(255,255,255,.055);
+    --warm: #ffb347; --hot: #ff7a59; --blue: #5b8cff; --violet: #c06bff;
+    --grad: linear-gradient(110deg, #ffb347, #ff7a59 45%, #c06bff);
+    --display: Sora, Inter, system-ui, sans-serif; --text: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; overflow-x: hidden; color: var(--ink); font: 17px/1.55 var(--text); -webkit-font-smoothing: antialiased;
+    background: radial-gradient(1200px 800px at 8% 0%, rgba(255,122,89,.2), transparent 60%), radial-gradient(1100px 800px at 100% 18%, rgba(47,107,255,.2), transparent 60%), radial-gradient(900px 700px at 40% 60%, rgba(140,92,255,.1), transparent 60%), radial-gradient(1100px 800px at 90% 92%, rgba(255,122,89,.12), transparent 60%), var(--bg); }
+  a { color: inherit; }
+  img, video, svg { max-width: 100%; }
+  .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--warm); color: #1f1206; font-weight: 700; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+
+  /* type, as in the Slidz showcase */
+  h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -.025em; }
+  h2 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; font-weight: 700; margin: 16px 0 22px; }
+  h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
+  p { margin: 0; color: var(--soft); }
+  b, strong { color: var(--ink); font-weight: 600; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .g2 { background-image: linear-gradient(110deg, #22d3ee, #5b8cff 50%, #c06bff); }
+  .serif { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: 0; }
+  .tag { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+  .copy { max-width: 560px; font-size: clamp(17px, 1.7vw, 20px); }
+
+  /* the top bar */
+  .bar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); background: rgba(7,8,12,.55); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
+  .bar.scrolled { border-bottom-color: rgba(255,255,255,.07); background: rgba(7,8,12,.8); }
+  .bar nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 800 21px/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
+  .brand svg { width: 32px; height: 32px; }
+  .bar .links { margin-left: auto; display: flex; gap: 24px; font-size: 14.5px; color: var(--soft); }
+  .bar .links a { text-decoration: none; }
+  .bar .links a:hover { color: var(--ink); }
+  .bar .cta-s { padding: 9px 16px; border-radius: 10px; background: var(--grad); color: #1f1206; font-weight: 700; font-size: 14px; text-decoration: none; }
+
+  /* every section is one slide on the canvas: it flies into place as it comes into view */
+  html, body { overflow-x: clip; }
+  .slide { position: relative; padding: clamp(70px, 10vw, 130px) 0; overflow-x: clip; }
+  .frame { position: relative; }
+  .js .slide .frame { opacity: 0; transform: perspective(1400px) translate3d(0, 60px, -160px) rotateX(9deg) rotate(var(--tilt, -2deg)); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .js .slide.in .frame { opacity: 1; transform: none; }
+  .row { display: flex; align-items: center; gap: clamp(32px, 6vw, 72px); }
+  .row > * { min-width: 0; }
+
+  /* what comes in on each slide, one after the other (the showcase's entrance effects) */
+  .js [data-anim] { opacity: 0; transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .8s ease, clip-path .9s cubic-bezier(.6,0,.2,1); transition-delay: var(--d, 0ms); }
+  .js [data-anim="rise"] { transform: translateY(28px); }
+  .js [data-anim="pop"] { transform: scale(.6); transition-timing-function: ease, cubic-bezier(.2,1.6,.4,1); }
+  .js [data-anim="zoom"] { transform: scale(1.35); filter: blur(6px); }
+  .js [data-anim="slide-left"] { transform: translateX(60px); }
+  .js [data-anim="slide-right"] { transform: translateX(-60px); }
+  .js [data-anim="flip"] { transform: perspective(800px) rotateX(-80deg); transform-origin: 50% 100%; }
+  .js [data-anim="wipe"] { clip-path: inset(-12% 100% -24% -2%); opacity: 1; }
+  .js [data-anim="unfold"] { transform: scaleY(0); transform-origin: 50% 100%; opacity: 1; }
+  .js [data-anim="swing"] { transform: perspective(800px) rotateY(70deg); transform-origin: 0 50%; }
+  .js [data-anim="blur"] { filter: blur(14px); }
+  .js [data-anim="bounce"] { transform: translateY(-60px); transition-timing-function: ease, cubic-bezier(.3,1.8,.5,.8); }
+  .js [data-anim="spin"] { transform: rotate(-200deg) scale(.4); }
+  .js [data-anim="drop"] { transform: translateY(-80px) rotate(-8deg); }
+  .js [data-anim="focus"] { transform: scale(.94); filter: blur(8px); }
+  .js .in [data-anim] { opacity: 1; transform: none; filter: none; }
+  .js .in [data-anim="wipe"] { clip-path: inset(-12% -2% -24% -2%); }
+
+  /* 1. hello */
+  .hello { padding-top: clamp(40px, 7vw, 90px); text-align: center; }
+  .orb { position: absolute; width: 380px; height: 380px; border-radius: 50%; pointer-events: none; animation: float 7s ease-in-out infinite; }
+  .o1 { left: -60px; top: 20px; background: radial-gradient(closest-side, rgba(255,122,89,.32), transparent); }
+  .o2 { right: -40px; top: 260px; background: radial-gradient(closest-side, rgba(91,140,255,.34), transparent); animation-delay: -3s; }
+  @keyframes float { 50% { transform: translateY(-22px); } }
+  .hello .logo { display: block; width: clamp(88px, 11vw, 124px); height: clamp(88px, 11vw, 124px); margin: 0 auto; filter: drop-shadow(0 22px 40px rgba(0,0,0,.55)); }
+  .hello h1 { margin: 22px 0 0; font-weight: 800; }
+  .hello h1 .word { display: block; font-size: clamp(84px, 16vw, 184px); line-height: 1; letter-spacing: -.05em; padding-bottom: .04em; }
+  .hello h1 .lead { display: block; margin-top: 12px; font: 600 clamp(22px, 3vw, 32px)/1.2 var(--text); letter-spacing: -.01em; color: #d4dbea; }
+  .hello .say { max-width: 720px; margin: 22px auto 0; font-size: clamp(17px, 1.8vw, 19.5px); }
+  .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 20px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); text-decoration: none; text-align: left; transition: transform .15s, filter .15s, background .15s; }
+  .btn:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
+  .btn span { display: flex; flex-direction: column; line-height: 1.2; }
+  .btn b { color: inherit; font-size: 16.5px; font-weight: 700; }
+  .btn small { font-size: 12.5px; opacity: .78; }
+  .btn.main { border-color: transparent; background: var(--grad); color: #1f1206; box-shadow: 0 16px 44px rgba(255,122,89,.3); }
+  .btn.main:hover { filter: brightness(1.06); background: var(--grad); }
+  .fine { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13.5px; color: var(--dim); }
+  .fine a { color: var(--soft); }
+  .fine a:hover { color: var(--ink); }
+  .watch { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 8px 16px 8px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .watch i { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--grad); color: #1f1206; font-style: normal; font-size: 12px; }
+  .watch:hover { border-color: rgba(255,179,71,.5); }
+  .shot { position: relative; margin: clamp(48px, 7vw, 80px) auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #10131a; box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .js .shot { opacity: 0; transform: perspective(1600px) rotateX(18deg) scale(.92); transform-origin: 50% 0; transition: opacity .9s ease .5s, transform 1.5s cubic-bezier(.2,.8,.2,1) .4s; }
+  .js .in .shot { opacity: 1; transform: none; }
+
+  /* 2. a canvas, not a stack */
+  .stack3d { position: relative; flex: none; width: 460px; height: 330px; perspective: 1100px; }
+  .mini { position: absolute; left: 70px; top: 50px; width: 300px; height: 190px; padding: 26px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .mini b, .mini i { display: block; height: 14px; border-radius: 7px; background: rgba(255,255,255,.85); }
+  .mini b { width: 55%; height: 20px; margin-bottom: 22px; }
+  .mini i { width: 86%; margin-bottom: 12px; opacity: .55; }
+  .m1 { background: linear-gradient(135deg, #4b5876, #2a3247); transform: translate3d(-90px, -40px, -220px) rotateY(34deg) rotateX(8deg); }
+  .m2 { background: linear-gradient(135deg, #8794b5, #56628a); transform: translate3d(0, 10px, -70px) rotateY(18deg) rotateX(4deg); }
+  .m3 { background: linear-gradient(135deg, #ffb347, #ff7a59); transform: translate3d(90px, 60px, 80px) rotateY(-6deg); }
+  .js .mini[data-anim] { transform: translate3d(-260px, 0, -400px) rotateY(60deg); }
+  .js .in .mini.m1 { transform: translate3d(-90px, -40px, -220px) rotateY(34deg) rotateX(8deg); }
+  .js .in .mini.m2 { transform: translate3d(0, 10px, -70px) rotateY(18deg) rotateX(4deg); }
+  .js .in .mini.m3 { transform: translate3d(90px, 60px, 80px) rotateY(-6deg); }
+  .js .in .stack3d:hover .mini.m3 { transform: translate3d(120px, 30px, 150px) rotateY(-14deg); transition-delay: 0ms; }
+
+  /* 3. real 3D */
+  .scene { flex: none; width: 300px; height: 300px; perspective: 900px; display: flex; align-items: center; justify-content: center; }
+  .cube { position: relative; width: 180px; height: 180px; transform-style: preserve-3d; animation: turn 14s linear infinite; }
+  @keyframes turn { from { transform: rotateX(-22deg) rotateY(0); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+  .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 18px; border: 1px solid rgba(255,255,255,.3); font: 800 60px/1 var(--display); color: #fff; opacity: .93; }
+  .f1 { transform: translateZ(90px); background: linear-gradient(135deg, #ffb347, #ff7a59); }
+  .f2 { transform: rotateY(90deg) translateZ(90px); background: linear-gradient(135deg, #ff7a59, #c06bff); }
+  .f3 { transform: rotateY(180deg) translateZ(90px); background: linear-gradient(135deg, #c06bff, #5b8cff); }
+  .f4 { transform: rotateY(-90deg) translateZ(90px); background: linear-gradient(135deg, #5b8cff, #22d3ee); }
+  .f5 { transform: rotateX(90deg) translateZ(90px); background: linear-gradient(135deg, #22d3ee, #34d399); }
+  .f6 { transform: rotateX(-90deg) translateZ(90px); background: linear-gradient(135deg, #34d399, #ffb347); }
+  .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .points li { padding: 16px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-size: 18.5px; color: var(--soft); }
+
+  /* 4. motion */
+  .chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin: 8px 0 26px; }
+  .chip { padding: 30px 0; border-radius: 16px; text-align: center; font: 700 18px/1 var(--display); color: #0b0d12; }
+  .js .in .chip:hover { animation: wiggle .5s ease; }
+  @keyframes wiggle { 30% { transform: rotate(-6deg) scale(1.06); } 60% { transform: rotate(4deg); } }
+  .c1 { background: #ffb347; } .c2 { background: #ff9552; } .c3 { background: #ff7a59; } .c4 { background: #f06292; }
+  .c5 { background: #c06bff; } .c6 { background: #8f7bff; } .c7 { background: #5b8cff; } .c8 { background: #22d3ee; }
+  .loops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 26px; }
+  .loop { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 0 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: 15px; font-weight: 600; color: var(--soft); }
+  .loop svg { display: block; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .loop span { display: block; color: var(--warm); }
+  .loop:nth-child(2) span { color: #ff7a59; } .loop:nth-child(3) span { color: #c06bff; } .loop:nth-child(4) span { color: #5b8cff; } .loop:nth-child(5) span { color: #22d3ee; }
+  .l-pulse { animation: lpulse 1.6s ease-in-out infinite; } @keyframes lpulse { 50% { transform: scale(1.18); } }
+  .l-float { animation: float 2.6s ease-in-out infinite; }
+  .l-shake { animation: lshake 1.8s ease-in-out infinite; } @keyframes lshake { 0%, 60%, 100% { transform: none; } 70% { transform: translateX(-4px) rotate(-6deg); } 80% { transform: translateX(4px) rotate(6deg); } 90% { transform: translateX(-2px); } }
+  .l-spin { animation: lspin 4s linear infinite; } @keyframes lspin { to { transform: rotate(360deg); } }
+  .l-blink { animation: lblink 1.2s steps(1) infinite; } @keyframes lblink { 50% { opacity: .2; } }
+
+  /* 5. themes and formats */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .sw { height: 170px; display: flex; align-items: flex-end; padding: 14px 16px; border-radius: 20px; font-weight: 700; font-size: 16px; color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+  .sw span { text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .s1 { background: linear-gradient(160deg, #ffd86b, #ff7a59 55%, #d6336c); }
+  .s2 { background: linear-gradient(160deg, #6ee7f9, #3b82f6 55%, #312e81); }
+  .s3 { background: radial-gradient(circle at 20% 20%, #a7f3d0, transparent 55%), radial-gradient(circle at 80% 30%, #c084fc, transparent 55%), linear-gradient(160deg, #0ea5e9, #6d28d9); }
+  .s4 { background: conic-gradient(from 210deg at 60% 60%, #ffb347, #ff3d71, #7c3aed, #ffb347); }
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .specimen { display: flex; align-items: baseline; gap: 16px; padding: 14px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .specimen b { font-size: 56px; line-height: 1; }
+  .specimen span { font-size: 15px; color: var(--soft); }
+  .t1 b { font-family: var(--display); font-weight: 800; } .t2 b { font-family: "Playfair Display", Georgia, serif; font-style: italic; } .t3 b { font-family: Caveat, cursive; font-size: 66px; color: var(--warm); }
+  .formats { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 18px; margin-top: 34px; }
+  .fmt { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13.5px; color: var(--soft); }
+  .fmt i { display: block; border-radius: 10px; border: 1px solid rgba(255,179,71,.5); background: linear-gradient(135deg, rgba(255,179,71,.18), rgba(192,107,255,.14)); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+  .pair figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #10131a; }
+  .pair img { display: block; width: 100%; height: auto; }
+  .pair figcaption { padding: 12px 16px; font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); }
+
+  /* 6. the AI */
+  .ai-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: rgba(12,14,20,.7); box-shadow: 0 40px 100px rgba(0,0,0,.45); }
+  .chat { display: flex; flex-direction: column; gap: 12px; padding: 6px; }
+  .msg { max-width: 90%; padding: 11px 15px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
+  .msg.me { align-self: flex-end; background: var(--grad); color: #1f1206; border-top-right-radius: 5px; font-weight: 600; }
+  .msg.ai { align-self: flex-start; background: #1a1f2a; border: 1px solid #2b313d; color: #dfe5ef; border-top-left-radius: 5px; }
+  .msg .sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .msg .sugg span { padding: 4px 10px; border: 1px solid rgba(255,179,71,.4); border-radius: 999px; background: rgba(255,179,71,.1); color: #ffd28f; font-size: 12.5px; }
+  .typing { display: inline-flex; gap: 5px; align-self: flex-start; padding: 14px 16px; border-radius: 16px; background: #1a1f2a; border: 1px solid #2b313d; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #ffb347; animation: dot 1.2s ease-in-out infinite; }
+  .typing i:nth-child(2) { background: #ff7a59; animation-delay: .15s; } .typing i:nth-child(3) { background: #c06bff; animation-delay: .3s; }
+  @keyframes dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+  .outline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+  .card { position: relative; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8% 9%; border-radius: 10px; overflow: hidden; background: radial-gradient(400px 260px at 0% 0%, rgba(255,122,89,.25), transparent 60%), radial-gradient(400px 260px at 100% 100%, rgba(47,107,255,.25), transparent 60%), #0b0d14; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.4); }
+  .card small { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+  .card strong { font: 700 clamp(13px, 1.3vw, 16px)/1.15 var(--display); }
+  .card em { font-style: normal; font-size: 11.5px; color: var(--soft); }
+  .card.photo { background: linear-gradient(180deg, rgba(7,8,12,.1), rgba(7,8,12,.7)), url(img/earth.jpg) center / cover; }
+  .card .mark { position: absolute; top: 7px; right: 7px; padding: 2px 8px; border-radius: 999px; background: var(--grad); color: #1f1206; font-size: 10px; font-weight: 700; }
+  .card .bars { display: flex; align-items: flex-end; gap: 5px; height: 34%; margin-top: 4px; }
+  .card .bars span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #ffb347, #c06bff); }
+  .ai-list { display: flex; flex-direction: column; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .ai-list li { display: flex; gap: 12px; font-size: 17px; color: var(--soft); }
+  .ai-list li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--grad); }
+
+  /* 7. tiles */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tile { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .tiles .tile { transition: border-color .2s; }
+  .tiles .tile:hover { border-color: rgba(255,179,71,.4); }
+  .tile .dot { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 14px; background: var(--grad); color: #0b0d12; }
+  .tile .dot svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .tile p { margin-top: 6px; font-size: 15.5px; }
+
+  /* 8. beat that */
+  .beat { text-align: center; }
+  .beat h2 { font-size: clamp(40px, 8.4vw, 104px); font-weight: 800; letter-spacing: -.04em; margin: 18px 0 30px; }
+  .versus { display: flex; flex-direction: column; gap: 9px; max-width: 1000px; margin: 0 auto; }
+  .vs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; text-align: left; }
+  .vs > div { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px; font-size: 17.5px; }
+  .vs svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .vs .us { background: linear-gradient(110deg, rgba(255,179,71,.2), rgba(192,107,255,.16)); border: 1px solid rgba(255,179,71,.45); color: var(--ink); font-weight: 600; }
+  .vs .us svg { color: var(--warm); stroke-width: 2.6; }
+  .vs .them { background: rgba(255,255,255,.035); border: 1px solid var(--line); color: #8d96a8; }
+  .vs .them svg { color: #6b7386; stroke-width: 2.2; }
+  .vs.head > div { padding: 2px 18px; background: none; border-color: transparent; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
+  .vs.head .them { color: #6b7386; }
+
+  /* 9. download, edge to edge */
+  .bleed .frame { overflow: hidden; border-radius: 28px; padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 60px); text-align: center; }
+  .bleed .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .js .bleed .cover { transform: scale(1.18); transition: transform 2.4s cubic-bezier(.2,.8,.2,1); }
+  .js .bleed.in .cover { transform: none; }
+  .bleed .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,12,.25), rgba(7,8,12,.78)); }
+  .bleed .in-front { position: relative; }
+  .bleed h2 { font-size: clamp(38px, 6.4vw, 76px); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  .bleed .copy { margin: 0 auto; color: #e2e8f4; }
+  .bleed .fine { color: #b9c1d3; }
+  .install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .install .tile ol { margin: 8px 0 0; padding-left: 20px; color: var(--soft); font-size: 15px; }
+  .install .tile li { margin: 5px 0; }
+  code { padding: 2px 6px; border-radius: 6px; background: #1a1f2a; border: 1px solid var(--line); font: 13px ui-monospace, Menlo, Consolas, monospace; color: #dbe4f5; word-break: break-all; }
+
+  /* 10. questions, what's new */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none; font: 600 17px/1.35 var(--display); letter-spacing: -.01em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font: 400 24px/1 var(--text); color: var(--warm); transition: transform .25s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 20px 18px; font-size: 15.5px; }
+  .news { display: flex; flex-direction: column; gap: 12px; }
+  .news article { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .news h3 { display: flex; align-items: baseline; gap: 10px; }
+  .news h3 small { font: 500 13px var(--text); color: var(--dim); }
+  .news .body { margin-top: 8px; color: var(--soft); font-size: 15px; white-space: pre-line; }
+  .news .body b { color: var(--ink); }
+  .empty { color: var(--dim); font-size: 15px; }
+
+  footer { margin-top: 40px; padding: 30px 0 46px; border-top: 1px solid rgba(255,255,255,.07); color: var(--dim); font-size: 13.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+  footer a { color: var(--soft); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  footer .brand { font-size: 17px; color: var(--ink); }
+  footer .brand svg { width: 24px; height: 24px; }
+  footer .tm { flex-basis: 100%; font-size: 12px; }
+
+  @media (max-width: 980px) {
+    .row { flex-direction: column; align-items: flex-start; }
+    .stack3d, .scene { align-self: center; }
+    .chips { grid-template-columns: repeat(4, 1fr); }
+    .tiles, .install { grid-template-columns: 1fr 1fr; }
+    .ai-demo { grid-template-columns: 1fr; }
+    .faq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .bar .links { display: none; }
+    .bar .cta-s { margin-left: auto; }
+    .stack3d { width: 300px; height: 230px; zoom: .7; }
+    .loops { grid-template-columns: repeat(3, 1fr); }
+    .swatches { grid-template-columns: 1fr 1fr; }
+    .sw { height: 110px; }
+    .types { grid-template-columns: 1fr; }
+    .pair, .tiles, .install { grid-template-columns: 1fr; }
+    .vs { grid-template-columns: 1fr; gap: 6px; }
+    .vs.head { display: none; }
+    .vs + .vs { margin-top: 8px; }
+    .btn { width: 100%; justify-content: center; }
+    .formats { gap: 12px; }
+    .scene { zoom: .8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .slide .frame, .js [data-anim], .js .shot, .js .bleed .cover { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+    .js .mini.m1 { opacity: 1 !important; transform: translate3d(-90px, -40px, -220px) rotateY(34deg) rotateX(8deg) !important; }
+    .js .mini.m2 { opacity: 1 !important; transform: translate3d(0, 10px, -70px) rotateY(18deg) rotateX(4deg) !important; }
+    .js .mini.m3 { opacity: 1 !important; transform: translate3d(90px, 60px, 80px) rotateY(-6deg) !important; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c354a"/><stop offset="1" stop-color="#151a24"/></linearGradient>
+    <linearGradient id="lg-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    <symbol id="logo" viewBox="100 100 824 824"><rect x="100" y="100" width="824" height="824" rx="184" fill="url(#lg-bg)"/><g transform="rotate(-14 512 512)"><rect x="250" y="300" width="470" height="300" rx="28" fill="#4b5876"/></g><g transform="rotate(-5 512 512)"><rect x="270" y="350" width="470" height="300" rx="28" fill="#8794b5"/></g><g transform="rotate(6 512 512)"><rect x="290" y="400" width="470" height="300" rx="28" fill="url(#lg-front)"/><rect x="336" y="452" width="230" height="34" rx="17" fill="#fff" opacity=".95"/><rect x="336" y="516" width="330" height="22" rx="11" fill="#fff" opacity=".6"/><rect x="336" y="560" width="270" height="22" rx="11" fill="#fff" opacity=".6"/></g></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.4v7.1H3zM11.4 4.2 21 2.9v8.6h-9.6zM3 12.5h7.4v7.1L3 18.6zM11.4 12.5H21v8.6l-9.6-1.3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Slidz, back to the top"><svg aria-hidden="true"><use href="#logo"/></svg>Slidz</a>
+    <div class="links"><a href="#canvas">Features</a><a href="#ai">AI</a><a href="tour/">Tour</a><a href="#faq">Questions</a><a href="#news">What's new</a></div>
+    <a class="cta-s" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. hello (the showcase's first slide) -->
+  <section class="slide hello" id="top" aria-labelledby="hello-title">
+    <div class="orb o1" aria-hidden="true"></div>
+    <div class="orb o2" aria-hidden="true"></div>
+    <div class="wrap frame" style="--tilt:0deg">
+      <svg class="logo" data-anim="pop" viewBox="0 0 824 824" role="img" aria-label="The Slidz logo"><use href="#logo"/></svg>
+      <h1 id="hello-title"><span class="word grad" data-anim="zoom" style="--d:150ms">Slidz</span><span class="vh"> — </span><span class="lead" data-anim="rise" style="--d:380ms">Presentations that move.</span></h1>
+      <p class="say" data-anim="rise" style="--d:520ms">A presentation app for <b>Mac and Windows</b> where your slides live on a 3D canvas and a camera flies from one idea to the next. Pick a format and a theme, write it with an AI at your side, then present it, or send it as PowerPoint, PDF, a carousel or a video.</p>
+      <div class="get" data-anim="rise" style="--d:660ms">
+        <a class="btn" id="dl-mac" data-os="mac" href="https://github.com/ElPootch/slidz-releases/releases/latest"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><b>Download for Mac</b><small id="dl-mac-note">macOS 13 or later</small></span></a>
+        <a class="btn" id="dl-win" data-os="win" href="https://github.com/ElPootch/slidz-releases/releases/latest"><svg aria-hidden="true"><use href="#i-windows"/></svg><span><b>Download for Windows</b><small>Windows 10 and 11, 64-bit</small></span></a>
+      </div>
+      <p class="fine" id="dl-fine" data-anim="fade" style="--d:800ms"><span id="dl-ver">Looking for the latest version…</span></p>
+      <a class="watch" href="tour/" data-anim="rise" style="--d:900ms"><i aria-hidden="true">▶</i>Watch the tour: it is a Slidz presentation</a>
+      <figure class="shot"><img src="img/editor.jpg" alt="The Slidz editor: the slides of a presentation on a canvas, and the theme's colours and fonts in the panel on the right" width="1440" height="900" fetchpriority="high"></figure>
+    </div>
+  </section>
+
+  <!-- 2. a canvas, not a stack -->
+  <section class="slide" id="canvas" aria-labelledby="canvas-title">
+    <div class="wrap frame" style="--tilt:-3deg">
+      <span class="tag" data-anim="fade">A canvas, not a stack</span>
+      <h2 id="canvas-title" data-anim="rise" style="--d:120ms">Your slides live in <span class="grad">space</span>.<br>The camera does the rest.</h2>
+      <div class="row">
+        <p class="copy" data-anim="rise" style="--d:260ms">Place slides anywhere, at any size and any angle. Going from one to the next is a flight: it pans, it turns, it zooms. The story has a shape, and your audience sees it. Prefer it calm? Turn the camera moves off and keep only the animations.</p>
+        <div class="stack3d" aria-hidden="true">
+          <div class="mini m1" data-anim="slide-right" style="--d:350ms"><b></b><i></i><i></i></div>
+          <div class="mini m2" data-anim="slide-right" style="--d:500ms"><b></b><i></i><i></i></div>
+          <div class="mini m3" data-anim="slide-right" style="--d:650ms"><b></b><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. real 3D -->
+  <section class="slide" id="depth" aria-labelledby="depth-title">
+    <div class="wrap frame" style="--tilt:3deg">
+      <span class="tag" data-anim="fade">Real 3D</span>
+      <h2 id="depth-title" data-anim="flip" style="--d:120ms">Tilt it. Turn it. <span class="grad">Dive in.</span></h2>
+      <div class="row">
+        <div class="scene" data-anim="zoom" style="--d:250ms" aria-hidden="true">
+          <div class="cube"><div class="face f1">3D</div><div class="face f2">X</div><div class="face f3">Y</div><div class="face f4">Z</div><div class="face f5">↻</div><div class="face f6">★</div></div>
+        </div>
+        <ul class="points">
+          <li data-anim="slide-left" style="--d:400ms"><b>Depth.</b> Push a slide back, bring one forward.</li>
+          <li data-anim="slide-left" style="--d:540ms"><b>Tilt.</b> Lean it on any of three axes.</li>
+          <li data-anim="slide-left" style="--d:680ms"><b>Scale.</b> A detail can hide inside a full stop, and the camera dives in to find it.</li>
+          <li data-anim="slide-left" style="--d:820ms"><b>Anything the web can do.</b> This cube is plain CSS: a slide is a web page.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. motion -->
+  <section class="slide" id="motion" aria-labelledby="motion-title">
+    <div class="wrap frame" style="--tilt:-2deg">
+      <span class="tag" data-anim="fade">Motion</span>
+      <h2 id="motion-title" data-anim="wipe" style="--d:120ms">Nineteen ways in. <span class="grad">Then it keeps moving.</span></h2>
+      <div class="chips" role="list" aria-label="Some of the entrance effects">
+        <div class="chip c1" role="listitem" data-anim="pop" style="--d:300ms">Pop</div>
+        <div class="chip c2" role="listitem" data-anim="flip" style="--d:400ms">Flip</div>
+        <div class="chip c3" role="listitem" data-anim="spin" style="--d:500ms">Spin</div>
+        <div class="chip c4" role="listitem" data-anim="bounce" style="--d:600ms">Bounce</div>
+        <div class="chip c5" role="listitem" data-anim="swing" style="--d:700ms">Swing</div>
+        <div class="chip c6" role="listitem" data-anim="blur" style="--d:800ms">Blur</div>
+        <div class="chip c7" role="listitem" data-anim="zoom" style="--d:900ms">Zoom</div>
+        <div class="chip c8" role="listitem" data-anim="drop" style="--d:1000ms">Drop</div>
+      </div>
+      <p class="copy" data-anim="rise" style="--d:1100ms;max-width:none">Each thing arrives its own way, in the order you set: with the slide, after another, or on a click. Then loops keep it alive while you talk.</p>
+      <div class="loops" role="list" aria-label="Loops">
+        <div class="loop" role="listitem" data-anim="pop" style="--d:1200ms"><span class="l-pulse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg></span>Pulse</div>
+        <div class="loop" role="listitem" data-anim="pop" style="--d:1290ms"><span class="l-float"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 13l2 2c5-2 9-6 10-12-6 1-10 5-12 10zM14.5 8.5h.01"/></svg></span>Float</div>
+        <div class="loop" role="listitem" data-anim="pop" style="--d:1380ms"><span class="l-shake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Shake</div>
+        <div class="loop" role="listitem" data-anim="pop" style="--d:1470ms"><span class="l-spin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Spin</div>
+        <div class="loop" role="listitem" data-anim="pop" style="--d:1560ms"><span class="l-blink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>Blink</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. themes and formats -->
+  <section class="slide" id="looks" aria-labelledby="looks-title">
+    <div class="wrap frame" style="--tilt:2deg">
+      <span class="tag" data-anim="fade">Themes and formats</span>
+      <h2 id="looks-title" data-anim="rise" style="--d:120ms">Switch the <span class="grad g2">theme</span>. Change the <span class="serif">shape</span>.</h2>
+      <p class="copy" data-anim="rise" style="--d:200ms;max-width:760px;margin-bottom:28px">28 themes set the colours, gradients, fonts and backgrounds of every slide at once: switch, and the same slides take the new look. Adjust one and keep it as your brand. Start in 16:9 for screens, 9:16 for stories, 4:5 or square for posts.</p>
+      <div class="swatches" aria-hidden="true">
+        <div class="sw s1" data-anim="unfold" style="--d:300ms"><span>Sunrise</span></div>
+        <div class="sw s2" data-anim="unfold" style="--d:420ms"><span>Lagoon</span></div>
+        <div class="sw s3" data-anim="unfold" style="--d:540ms"><span>Aurora</span></div>
+        <div class="sw s4" data-anim="unfold" style="--d:660ms"><span>Ember</span></div>
+      </div>
+      <div class="types" aria-hidden="true">
+        <div class="specimen t1" data-anim="focus" style="--d:800ms"><b>Aa</b><span>Sora · bold and modern</span></div>
+        <div class="specimen t2" data-anim="focus" style="--d:920ms"><b>Aa</b><span>Playfair · elegant</span></div>
+        <div class="specimen t3" data-anim="focus" style="--d:1040ms"><b>Aa</b><span>Caveat · by hand</span></div>
+      </div>
+      <div class="formats" role="list" aria-label="Formats">
+        <div class="fmt" role="listitem" data-anim="rise" style="--d:1100ms"><i style="width:128px;height:72px"></i>16:9</div>
+        <div class="fmt" role="listitem" data-anim="rise" style="--d:1180ms"><i style="width:96px;height:72px"></i>4:3</div>
+        <div class="fmt" role="listitem" data-anim="rise" style="--d:1260ms"><i style="width:80px;height:80px"></i>1:1</div>
+        <div class="fmt" role="listitem" data-anim="rise" style="--d:1340ms"><i style="width:72px;height:90px"></i>4:5</div>
+        <div class="fmt" role="listitem" data-anim="rise" style="--d:1420ms"><i style="width:56px;height:100px"></i>9:16</div>
+      </div>
+      <div class="pair">
+        <figure data-anim="rise" style="--d:200ms"><img src="img/themes.jpg" alt="The theme picker in the Slidz editor: a grid of themes, each drawn as a small slide" width="1440" height="900" loading="lazy"><figcaption>Click a theme: every slide changes at once, and ⌘Z goes back.</figcaption></figure>
+        <figure data-anim="rise" style="--d:340ms"><img src="img/formats.jpg" alt="Creating a presentation in Slidz: the formats, from 16:9 to 9:16" width="1440" height="900" loading="lazy"><figcaption>A new presentation starts with its format, then a theme or a template.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. the AI -->
+  <section class="slide" id="ai" aria-labelledby="ai-title">
+    <div class="wrap frame" style="--tilt:-2deg">
+      <span class="tag" data-anim="fade">Create with AI</span>
+      <h2 id="ai-title" data-anim="rise" style="--d:120ms">Say what you present. <span class="grad">Watch it take shape.</span></h2>
+      <div class="ai-demo" role="img" aria-label="Example: you describe a board update, the AI asks who is in the room, then proposes its slides beside the chat">
+        <div class="chat" aria-hidden="true">
+          <div class="msg me" data-anim="slide-left" style="--d:300ms">A board update on our cloud migration, about 8 slides</div>
+          <div class="msg ai" data-anim="slide-right" style="--d:800ms">Who is in the room, and what is the one thing they must remember?<div class="sugg"><span>The board, to approve phase 2</span><span>Investors</span><span>The whole company</span></div></div>
+          <div class="msg me" data-anim="slide-left" style="--d:1400ms">The board. We are on budget and need a yes for phase 2</div>
+          <div class="msg ai" data-anim="slide-right" style="--d:1900ms">Here is the story: 8 slides, on the right. Build it, or tell me what to change.</div>
+          <div class="typing" data-anim="fade" style="--d:2300ms"><i></i><i></i><i></i></div>
+        </div>
+        <div class="outline" aria-hidden="true">
+          <div class="card photo" data-anim="pop" style="--d:2000ms"><small>Board update</small><strong>Phase 1: done, on budget</strong></div>
+          <div class="card" data-anim="pop" style="--d:2080ms"><small>In numbers</small><strong>What it saved us</strong><div class="bars"><span style="height:40%"></span><span style="height:62%"></span><span style="height:80%"></span><span style="height:100%"></span></div></div>
+          <div class="card" data-anim="pop" style="--d:2160ms"><small>Phase 2</small><strong>Three steps to finish</strong><em>Data · Apps · Teams</em></div>
+          <div class="card" data-anim="pop" style="--d:2240ms"><span class="mark">New</span><small>The ask</small><strong>A yes today</strong><em>Budget and dates</em></div>
+        </div>
+      </div>
+      <ul class="ai-list">
+        <li data-anim="rise" style="--d:200ms"><span><b>It asks first.</b> The audience, the takeaway, the facts that must appear, or a document you drop in: PDF, Word, PowerPoint.</span></li>
+        <li data-anim="rise" style="--d:300ms"><span><b>You shape the outline.</b> The slides appear beside the chat, in your format and theme. Change them in words, remove one with a click.</span></li>
+        <li data-anim="rise" style="--d:400ms"><span><b>Then it writes,</b> with presenter notes, photos and GIFs. In the editor, <b>Ask Slidz</b> rewrites, translates, makes charts and adds slides.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. for the person presenting -->
+  <section class="slide" id="presenting" aria-labelledby="presenting-title">
+    <div class="wrap frame" style="--tilt:2deg">
+      <span class="tag" data-anim="fade">For the person presenting</span>
+      <h2 id="presenting-title" data-anim="rise" style="--d:120ms">Made for the <span class="grad">day you present</span>.</h2>
+      <div class="tiles">
+        <div class="tile" data-anim="rise" style="--d:250ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Presenter notes</h3><p>Press N: your notes, a timer and what comes next, in a window for your second screen.</p></div>
+        <div class="tile" data-anim="rise" style="--d:350ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg></div><h3>Brings your slides</h3><p>Drop a PowerPoint, Keynote or PDF file: it becomes a presentation you can edit here.</p></div>
+        <div class="tile" data-anim="rise" style="--d:450ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>PowerPoint, PDF, a landing page</h3><p>For the people who ask for a file: .pptx or PDF. Or a web page that scrolls, slide after slide, ready to put online.</p></div>
+        <div class="tile" data-anim="rise" style="--d:550ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9v6l5-3z"/></svg></div><h3>Carousels and videos</h3><p>One picture per slide for Instagram or LinkedIn, or an MP4 with a narrator, subtitles and music.</p></div>
+        <div class="tile" data-anim="rise" style="--d:650ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Yours, on your machine</h3><p>No account, no cloud, no upload. It works on a plane, and every save keeps a backup.</p></div>
+        <div class="tile" data-anim="rise" style="--d:750ms"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></div><h3>Just a folder</h3><p>A presentation is a web page and its pictures. It opens in any browser: send it, host it, keep it for twenty years.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. the last word of the showcase -->
+  <section class="slide beat" id="compare" aria-labelledby="compare-title">
+    <div class="wrap frame" style="--tilt:-2deg">
+      <span class="tag" data-anim="fade">Why Slidz</span>
+      <h2 id="compare-title" data-anim="zoom" style="--d:150ms">Beat that, <span class="grad">PowerPoint.</span></h2>
+      <div class="versus" role="table" aria-label="Slidz compared with classic slide software">
+        <div class="vs head" role="row"><div class="us" role="columnheader">Slidz</div><div class="them" role="columnheader">Classic slide software</div></div>
+        <div class="vs" role="row" data-anim="slide-right" style="--d:350ms"><div class="us" role="cell"><svg aria-hidden="true"><use href="#i-check"/></svg>A 3D canvas, with a camera that flies</div><div class="them" role="cell"><svg aria-hidden="true"><use href="#i-x"/></svg>A stack of rectangles</div></div>
+        <div class="vs" role="row" data-anim="slide-right" style="--d:470ms"><div class="us" role="cell"><svg aria-hidden="true"><use href="#i-check"/></svg>Anything the web can do, on a slide</div><div class="them" role="cell"><svg aria-hidden="true"><use href="#i-x"/></svg>A menu of effects</div></div>
+        <div class="vs" role="row" data-anim="slide-right" style="--d:590ms"><div class="us" role="cell"><svg aria-hidden="true"><use href="#i-check"/></svg>A plain folder that opens in any browser</div><div class="them" role="cell"><svg aria-hidden="true"><use href="#i-x"/></svg>A file only its app reads well</div></div>
+        <div class="vs" role="row" data-anim="slide-right" style="--d:710ms"><div class="us" role="cell"><svg aria-hidden="true"><use href="#i-check"/></svg>On your machine: no account, no cloud</div><div class="them" role="cell"><svg aria-hidden="true"><use href="#i-x"/></svg>Sign in, sync, subscribe</div></div>
+        <div class="vs" role="row" data-anim="slide-right" style="--d:830ms"><div class="us" role="cell"><svg aria-hidden="true"><use href="#i-check"/></svg>Takes your .pptx, gives back PPTX and PDF</div><div class="them" role="cell"><svg aria-hidden="true"><use href="#i-x"/></svg>Hard to leave</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. download (the showcase's edge-to-edge picture) -->
+  <section class="slide bleed" id="download" aria-labelledby="download-title">
+    <div class="wrap frame" style="--tilt:0deg">
+      <img class="cover" src="img/earth.jpg" alt="" width="1600" height="1065" loading="lazy">
+      <div class="veil"></div>
+      <div class="in-front">
+        <h2 id="download-title" data-anim="blur" style="--d:300ms">Make them <span class="grad">look up</span>.</h2>
+        <p class="copy" data-anim="fade" style="--d:500ms">Download Slidz, pick a template, and present something people remember.</p>
+        <div class="get" data-anim="rise" style="--d:650ms">
+          <a class="btn" id="dl-mac2" data-os="mac" href="https://github.com/ElPootch/slidz-releases/releases/latest"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><b>Download for Mac</b><small>Apple silicon and Intel</small></span></a>
+          <a class="btn" id="dl-win2" data-os="win" href="https://github.com/ElPootch/slidz-releases/releases/latest"><svg aria-hidden="true"><use href="#i-windows"/></svg><span><b>Download for Windows</b><small>Installer, or a .zip without installing</small></span></a>
+        </div>
+        <p class="fine" id="dl-fine2" data-anim="fade" style="--d:750ms"></p>
+      </div>
+    </div>
+    <div class="wrap install">
+      <div class="tile"><h3>On a Mac</h3><ol>
+        <li>Open the <b>.dmg</b> and drag <b>Slidz</b> onto <b>Applications</b>.</li>
+        <li>The first time, if macOS asks: System Settings › Privacy &amp; Security › <b>Open Anyway</b>.</li>
+        <li>If it says the app “is damaged”, run once in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Slidz.app</code></li>
+      </ol></div>
+      <div class="tile"><h3>On Windows</h3><ol>
+        <li>Run the <b>.exe</b>. If SmartScreen appears, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Slidz installs for you alone, without administrator rights, and starts.</li>
+        <li>No installing allowed? Unpack the <b>.zip</b> anywhere and run <b>Slidz.exe</b>.</li>
+      </ol></div>
+      <div class="tile"><h3>Updates</h3><ol>
+        <li>When a new version is out, Slidz says so on its list of presentations.</li>
+        <li><b>Update now</b> downloads it and opens the installer. Your presentations stay in their folder.</li>
+        <li>Settings › About › <b>Check for updates</b> looks right away.</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 10. questions (the same answers as in the structured data, at the top) -->
+  <section class="slide" id="faq" aria-labelledby="faq-title">
+    <div class="wrap frame" style="--tilt:2deg">
+      <span class="tag" data-anim="fade">Questions</span>
+      <h2 id="faq-title" data-anim="rise" style="--d:120ms">Before you <span class="grad">download</span>.</h2>
+      <div class="faq">
+        <details data-anim="rise" style="--d:200ms"><summary>Which computers does Slidz run on?</summary><p>Macs with macOS 13 Ventura or later, Apple silicon or Intel, and PCs with Windows 10 or 11 (64-bit).</p></details>
+        <details data-anim="rise" style="--d:260ms"><summary>Do I need an account?</summary><p>No. Slidz is an app on your computer, and your presentations are files in a folder you choose. Nothing is uploaded.</p></details>
+        <details data-anim="rise" style="--d:320ms"><summary>Can I open my PowerPoint files?</summary><p>Yes. Drop a .pptx on the list and it becomes a presentation you can edit; Keynote, PDF and web folders come in too. Slidz exports back to PowerPoint and PDF.</p></details>
+        <details data-anim="rise" style="--d:380ms"><summary>Does it work offline?</summary><p>Editing, presenting and exporting work without a connection. The AI, the photo and GIF searches and the narrator's voice need one, and use your own keys, only when you ask.</p></details>
+        <details data-anim="rise" style="--d:440ms"><summary>How does the AI work?</summary><p>Create with AI asks what it needs, proposes an outline you can change, then writes the slides with presenter notes, in the format and theme you chose. In the editor, Ask Slidz rewrites, translates, makes charts and adds slides.</p></details>
+        <details data-anim="rise" style="--d:500ms"><summary>Can people without Slidz watch my presentation?</summary><p>Yes. A Slidz presentation is a web page: it opens in any browser, from a USB stick, an email or a website. You can also send PowerPoint, PDF, a carousel or a video, or export it as a landing page that scrolls.</p></details>
+        <details data-anim="rise" style="--d:560ms"><summary>How do updates work?</summary><p>When a new version is out, Slidz says so on its list of presentations. Update now downloads it and opens the installer; your presentations are not touched.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. what's new (from latest.json, written by scripts/release.mjs) -->
+  <section class="slide" id="news" aria-labelledby="news-title">
+    <div class="wrap frame" style="--tilt:-1deg">
+      <span class="tag" data-anim="fade">What's new</span>
+      <h2 id="news-title" data-anim="rise" style="--d:120ms">The latest versions</h2>
+      <div class="news" id="news-list" data-anim="rise" style="--d:220ms"><p class="empty">Loading…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Slidz</a>
+    <span>© 2026 Slidz</span>
+    <a href="#download">Download</a>
+    <a href="tour/">The tour</a>
+    <a id="all-link" href="https://github.com/ElPootch/slidz-releases/releases">Every version</a>
+    <span>Built on <a href="https://impress.js.org" rel="noopener">impress.js</a></span>
+    <span class="tm">PowerPoint and Windows are trademarks of Microsoft; Keynote, Mac and macOS are trademarks of Apple. Slidz is not affiliated with them.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // each slide flies in once, as it comes into view (the first one as soon as the page shows)
+  var slides = document.querySelectorAll('.slide');
+  if (calm || !('IntersectionObserver' in window)) slides.forEach(function (s) { s.classList.add('in'); });
+  else {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    slides.forEach(function (s, i) {
+      if (i === 0) requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('in'); }); });
+      else seen.observe(s);
+    });
+    // a link to a section further down: show it (and those before) at once
+    addEventListener('hashchange', function () { var t = document.getElementById(location.hash.slice(1)); if (t) { var s = t.closest('.slide'); if (s) s.classList.add('in'); } });
+  }
+  var bar = $('bar');
+  addEventListener('scroll', function () { bar.classList.toggle('scrolled', scrollY > 10); }, { passive: true });
+
+  // downloads: the button for this computer first, then the files of the latest version (latest.json)
+  var ua = navigator.userAgent || '', plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var os = /iPhone|iPad|Android/.test(ua) ? 'mobile' : /Win/i.test(plat) || /Windows/.test(ua) ? 'win' : /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : 'other';
+  document.querySelectorAll('.get').forEach(function (g) {
+    var first = g.querySelector('[data-os="' + (os === 'win' ? 'win' : 'mac') + '"]');
+    first.classList.add('main');
+    if (os === 'win') g.insertBefore(first, g.firstChild);
+  });
+  function el(tag, attrs, text) { var n = document.createElement(tag); for (var k in attrs || {}) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n; }
+  function when(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } }
+  function notes(box, text) {   // the changelog's Markdown: lines, "- " points and **bold**, written as text
+    String(text || '').split('\n').forEach(function (line, i) {
+      if (i) box.appendChild(document.createTextNode('\n'));
+      line = line.replace(/^\s*[-*]\s+/, '• ');
+      line.split(/(\*\*[^*]+\*\*)/).forEach(function (part) {
+        if (/^\*\*[^*]+\*\*$/.test(part)) box.appendChild(el('b', {}, part.slice(2, -2)));
+        else box.appendChild(document.createTextNode(part));
+      });
+    });
+  }
+  function release(v) {
+    var a = el('article'), h = el('h3', {}, 'Slidz ' + v.version + ' ');
+    h.appendChild(el('small', {}, when(v.date)));
+    a.appendChild(h);
+    var b = el('div', { class: 'body' });
+    notes(b, v.details || v.notes);
+    a.appendChild(b);
+    return a;
+  }
+  var mobileNote = os === 'mobile' ? 'Slidz is for Mac and Windows computers: open this page there to install it. ' : '';
+  function show(latest) {
+    var d = latest.downloads || {};
+    var mac = d['mac-arm64'], intel = d['mac-x64'], win = d['win-x64'], zip = d['win-x64-zip'];
+    ['dl-mac', 'dl-mac2'].forEach(function (id) { if (mac) $(id).href = mac; });
+    ['dl-win', 'dl-win2'].forEach(function (id) { if (win) $(id).href = win; });
+    // an Intel Mac, when the browser can tell
+    if (os === 'mac' && intel && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) {
+        if (v.architecture === 'x86') { ['dl-mac', 'dl-mac2'].forEach(function (id) { $(id).href = intel; }); $('dl-mac-note').textContent = 'For Intel Macs'; }
+      }, function () {});
+    }
+    var fine = [el('span', {}, mobileNote + 'Version ' + latest.version + ' · ' + when(latest.date))];
+    if (intel) fine.push(el('a', { href: intel }, 'Intel Mac'));
+    if (zip) fine.push(el('a', { href: zip }, 'Windows .zip (no install)'));
+    if (latest.all) { fine.push(el('a', { href: latest.all }, 'Every version')); $('all-link').href = latest.all; }
+    ['dl-fine', 'dl-fine2'].forEach(function (id) { var box = $(id); box.textContent = ''; fine.forEach(function (n) { box.appendChild(n.cloneNode(true)); }); });
+    var list = $('news-list');
+    list.textContent = '';
+    list.appendChild(release(latest));
+    (latest.history || []).slice(0, 6).forEach(function (v) { list.appendChild(release(v)); });
+  }
+  fetch('latest.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show).catch(function () {
+    $('dl-ver').textContent = mobileNote + 'The first version is on its way.';
+    $('news-list').innerHTML = '<p class="empty">The first version will be listed here.</p>';
+  });
+})();
+</script>
+</body>
+</html>
